@@ -25,9 +25,17 @@ public final class ZeroSLateMixins implements ILateMixinLoader {
         mixins.add("npc.MixinJSTypeRegistryServerLibGlobals");
         mixins.add("npc.MixinScriptDocumentHelperTypes");
       }
+      mixins.add("npc.MixinAbilityDamageSource");
       mixins.add("npc.MixinAbilityDomeScriptMethods");
+      mixins.add("npc.MixinAbilityZoneDamageSource");
+      mixins.add("npc.MixinEnergyExplosionDamageSource");
+      mixins.add("npc.MixinEnergyPanelDamageSource");
+      mixins.add("npc.MixinEnergyProjectileDamageSource");
+      mixins.add("npc.MixinEnergySweeperDamageSource");
       mixins.add("npc.MixinEntityEnergyDomeMethods");
       mixins.add("npc.MixinPlayerDataScreenSize");
+      mixins.add("npc.MixinResistancesAbilityDamage");
+      mixins.add("npc.MixinScriptDamageSourceAbility");
       mixins.add("npc.MixinScriptEnergyDomeMethods");
       mixins.add("npc.MixinScriptPlayerScreenSize");
     }
@@ -64,7 +72,9 @@ public final class ZeroSLateMixins implements ILateMixinLoader {
           }
         }
         if (loadedMods.contains("npcdbc")) {
+          mixins.add("npc.MixinDBCAbilityExtenderDamageSource");
           mixins.add("npc.MixinDBCAPIKiAttackDestroyerColor");
+          mixins.add("npc.MixinDBCEnergyExtenderDamageSource");
           mixins.add("npc.MixinKiAttackDestroyerColor");
           mixins.add("npc.MixinScriptDBCAddonAbsorption");
           mixins.add("npc.MixinScriptDBCAddonDestroyerColor");

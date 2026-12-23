@@ -17,6 +17,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import noppes.npcs.NpcDamageSource;
 import noppes.npcs.entity.EntityNPCInterface;
+import org.darkoro.zerosmod.ability.AbilityDamageTagger;
 import org.darkoro.zerosmod.dome.EnergyDomeEventHooks;
 import org.darkoro.zerosmod.dome.EnergyDomeExtension;
 import org.spongepowered.asm.mixin.Mixin;
@@ -419,20 +420,17 @@ public abstract class MixinEntityEnergyDomeMethods implements EnergyDomeExtensio
             0.0F, 0.0F, dx, dz, 1.0F, dome.getCustomDamageData());
       }
       if (!handled) {
+        DamageSource source;
         if (owner instanceof EntityNPCInterface) {
-          target.attackEntityFrom(
-              new NpcDamageSource("npc_ability", (EntityNPCInterface)owner),
-              this.zerosmod$damage);
+          source = new NpcDamageSource("npc_ability", (EntityNPCInterface)owner);
         } else if (owner instanceof EntityPlayer) {
-          target.attackEntityFrom(DamageSource.causePlayerDamage((EntityPlayer)owner),
-              this.zerosmod$damage);
+          source = DamageSource.causePlayerDamage((EntityPlayer)owner);
         } else if (owner instanceof EntityLivingBase) {
-          target.attackEntityFrom(DamageSource.causeMobDamage((EntityLivingBase)owner),
-              this.zerosmod$damage);
+          source = DamageSource.causeMobDamage((EntityLivingBase)owner);
         } else {
-          target.attackEntityFrom(
-              new NpcDamageSource("npc_ability", (Entity)null), this.zerosmod$damage);
+          source = new NpcDamageSource("npc_ability", (Entity)null);
         }
+        target.attackEntityFrom(AbilityDamageTagger.tag(source, dome), this.zerosmod$damage);
       }
     } finally {
       Ability.restoreHurtResistanceIfNeeded(target, ignoreIFrames, previousHurtResistance);

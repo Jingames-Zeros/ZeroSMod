@@ -315,6 +315,21 @@ export interface IEnergyBarrier<T> {
 }
 
 /**
+ * Damage source methods. CNPC+ abilities have getType() cnpcAbility.
+ * @javaFqn noppes.npcs.api.IDamageSource
+ */
+export interface IDamageSource {
+  /** Returns the ability kind, for example slam, beam or laser_shot, or null for any other damage. */
+  getAbilityType(): string;
+
+  /** Returns the ability name, or null when the damage has no ability. */
+  getAbilityName(): string;
+
+  /** Returns the ability id, or null when the damage has no ability. */
+  getAbilityId(): string;
+}
+
+/**
  * DBC methods on player.getDBCPlayer(). Status effects, case-insensitive: timed Strain, GodPower,
  * Fatigue, NoFuse, Pain, Heat, KO; on/off Majin, Legendary, Divine, GodOfDestruction.
  * @javaFqn noppes.npcs.api.entity.IDBCPlayer
@@ -591,6 +606,13 @@ export interface ScriptDBCAddon extends IDBCAddon {
  * @javaFqn noppes.npcs.scripted.entity.ScriptEnergyDome
  */
 export interface ScriptEnergyDome extends IEnergyDome<any> {
+}
+
+/**
+ * Script wrapper for a damage source.
+ * @javaFqn noppes.npcs.scripted.ScriptDamageSource
+ */
+export interface ScriptDamageSource extends IDamageSource {
 }
 
 /**
