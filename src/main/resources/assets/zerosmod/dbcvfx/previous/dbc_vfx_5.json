@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "enabled": true,
+  "maxAttacks": 32,
+  "maxDistance": 96,
+  "glowCapture": { "enabled": true, "intensity": 1.6, "saturation": 1.3 },
+  "explosionColorFromAttack": false,
+  "kinds": {
+    "ki.wave": {
+      "mode": "overlay", "size2d": 1.0, "size3d": 0.5,
+      "overlay": { "glowCapture": true, "effects": [
+        { "effect": "zs_dbc:beam_core_overlay", "anchor": "beam" },
+        { "effect": "zs_dbc:beam_head_overlay", "anchor": "head" },
+        { "effect": "zs_dbc:muzzle_overlay", "anchor": "origin" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [
+        { "effect": "zs_dbc:beam_body", "anchor": "beam" },
+        { "effect": "zs_dbc:beam_head", "anchor": "head" },
+        { "effect": "zs_dbc:muzzle", "anchor": "origin" } ] },
+      "destroyer": {
+        "overlay": { "effects": [
+          { "effect": "zs_dbc:beam_core_hakai", "anchor": "beam", "tint": "accent" },
+          { "effect": "zs_dbc:beam_head_overlay", "anchor": "head", "tint": "accent" } ] },
+        "replace": { "effects": [
+          { "effect": "zs_dbc:beam_core_hakai", "anchor": "beam", "tint": "accent" },
+          { "effect": "zs_dbc:beam_head", "anchor": "head", "tint": "accent" } ] } }
+    },
+    "ki.laser":  { "mode": "overlay", "size2d": 0.5, "size3d": 0.5, "inherit": "ki.wave" },
+    "ki.spiral": {
+      "mode": "overlay", "size2d": 0.5, "size3d": 0.5, "inherit": "ki.wave",
+      "overlay": { "glowCapture": true, "effects": [
+        { "effect": "zs_dbc:spiral_overlay", "anchor": "beam" },
+        { "effect": "zs_dbc:beam_head_overlay", "anchor": "head" },
+        { "effect": "zs_dbc:muzzle_overlay", "anchor": "origin" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [
+        { "effect": "zs_dbc:spiral_body", "anchor": "beam" },
+        { "effect": "zs_dbc:beam_head", "anchor": "head" },
+        { "effect": "zs_dbc:muzzle", "anchor": "origin" } ] }
+    },
+
+    "ki.blast": {
+      "mode": "overlay", "size2d": 0.5, "size3d": 1.0,
+      "overlay": { "glowCapture": true, "effects": [ { "effect": "zs_dbc:ball_overlay", "anchor": "head" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:ball", "anchor": "head" } ] },
+      "destroyer": {
+        "overlay": { "effects": [ { "effect": "zs_dbc:ball_overlay", "anchor": "head", "tint": "accent" } ] },
+        "replace": { "effects": [ { "effect": "zs_dbc:ball", "anchor": "head", "tint": "accent" } ] } },
+      "onDeath": { "effect": "zs_dbc:fizzle", "anchor": "impact", "onlyIfNoExplosion": true }
+    },
+    "ki.large_blast": { "mode": "overlay", "size2d": 1.0, "size3d": 1.0, "inherit": "ki.blast" },
+    "ki.barrage": {
+      "mode": "overlay", "size2d": 0.25, "size3d": 1.0, "maxInstances": 12,
+      "overlay": { "glowCapture": true, "effects": [ { "effect": "zs_dbc:barrage_overlay", "anchor": "head" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:barrage", "anchor": "head" } ] }
+    },
+    "ki.disk": {
+      "mode": "overlay", "size2d": 1.0, "size3d": 1.0,
+      "overlay": { "glowCapture": true, "effects": [ { "effect": "zs_dbc:disk_overlay", "anchor": "head", "orient": "yaw" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:disk", "anchor": "head", "orient": "yaw" } ] }
+    },
+    "ki.shield": {
+      "mode": "overlay",
+      "overlay": { "glowCapture": false, "effects": [ { "effect": "zs_dbc:shield_overlay", "anchor": "head", "orient": "none" } ] },
+      "replace": { "effects": [ { "effect": "zs_dbc:shield", "anchor": "head", "orient": "none" } ] }
+    },
+    "ki.explosion": {
+      "mode": "overlay",
+      "overlay": { "glowCapture": true, "effects": [ { "effect": "zs_dbc:aura_burst_overlay", "anchor": "head", "orient": "none" } ] },
+      "replace": { "effects": [ { "effect": "zs_dbc:aura_burst", "anchor": "head", "orient": "none" } ] }
+    },
+
+    "charge.*": {
+      "mode": "overlay",
+      "chargeAnchor": { "point": "front", "distance": 1.0, "height": 0.7, "offset": [0.0, 0.0, 0.0], "clearance": 0.75 },
+      "overlay": { "glowCapture": true, "effects": [ { "effect": "zs_dbc:charge_overlay", "anchor": "owner" } ] },
+      "replace": { "effects": [ { "effect": "zs_dbc:charge", "anchor": "owner" } ] }
+    },
+    "charge.shield":    { "inherit": "charge.*", "chargeAnchor": { "point": "dbc" } },
+    "charge.explosion": { "inherit": "charge.*", "chargeAnchor": { "point": "dbc" } },
+
+    "jutsu.wave":  { "mode": "off", "inherit": "ki.wave" },
+    "jutsu.blast": { "mode": "off", "inherit": "ki.blast" },
+    "jutsu.disk":  { "mode": "off", "inherit": "ki.disk" },
+
+    "expl.ki": {
+      "mode": "overlay",
+      "overlay": { "glowCapture": false, "effects": [ { "effect": "zs_dbc:explosion_overlay", "anchor": "impact" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:explosion", "anchor": "impact" } ] }
+    },
+    "expl.ki_block": { "mode": "overlay", "inherit": "expl.ki" },
+    "expl.destroyer": {
+      "mode": "overlay",
+      "overlay": { "glowCapture": false, "effects": [ { "effect": "zs_dbc:explosion_hakai", "anchor": "impact" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:explosion_hakai", "anchor": "impact" } ] }
+    },
+    "expl.projectile": {
+      "mode": "overlay",
+      "overlay": { "glowCapture": false, "effects": [ { "effect": "zs_dbc:explosion_small", "anchor": "impact" } ] },
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:explosion_small", "anchor": "impact" } ] }
+    },
+    "expl.jutsu": { "mode": "off" },
+    "expl.hand":  { "mode": "off" }
+  }
+}

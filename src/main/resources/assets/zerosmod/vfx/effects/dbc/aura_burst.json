@@ -1,0 +1,505 @@
+{
+  "id": "zs_dbc:aura_burst",
+  "description": "Replacement explosion technique: evolves from the charging sphere into a colossal, vertex-displaced 3D boiling solar/plasma dome with sharp anime cel-shaded horizontal swirling streaks, a blazing fiery red-orange outer corona, sleek detached 3D orbiting flame slashes wrapping behind and in front of the sphere, subtle internal surge pulses every 10 ticks, crackling arcs and lingering embers. Smoothly dissolves out at end of life or via fadeOutTicks. No camera shake.",
+  "duration": 400,
+  "fadeOutTicks": 16,
+  "loop": true,
+  "components": [
+    {
+      "id": "flame_slash_back",
+      "type": "mesh",
+      "meshType": "RING",
+      "initialRotation": [
+        10,
+        16,
+        -18
+      ],
+      "rotationSpeed": [
+        0.55,
+        0,
+        0
+      ],
+      "scale": "1.34 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.35 + age * 0.4)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.90,
+        "cull": false,
+        "params": {
+          "depthHalf": -1,
+          "isCylinder": 0,
+          "style": 0,
+          "arcs": 2,
+          "spin": 3.8,
+          "width": 0.34,
+          "darkEdge": 0.96,
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "inner": 0.05,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "flame_belt_back",
+      "type": "mesh",
+      "meshType": "CYLINDER",
+      "initialRotation": [
+        130,
+        -20,
+        24
+      ],
+      "rotationSpeed": [
+        -0.45,
+        0,
+        0
+      ],
+      "scale": {
+        "expr": [
+          "2.28 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+          "0.30 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+          "2.28 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))"
+        ]
+      },
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.35 + age * 0.4)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.85,
+        "cull": false,
+        "params": {
+          "depthHalf": -1,
+          "isCylinder": 1,
+          "style": 0,
+          "arcs": 2,
+          "spin": -3.2,
+          "width": 0.36,
+          "darkEdge": 0.92,
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "inner": 0.05,
+          "seed": "fract(seed + 0.53)"
+        }
+      }
+    },
+    {
+      "id": "dome_far",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)) + 0.02 * smoothstep(3, 6, age) * sin((age - 4) * 0.6283185)",
+      "shader": "ki_solar_dome",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.55 + age * 1.1)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.72,
+        "softFade": 0.7,
+        "cull": false,
+        "params": {
+          "side": 0,
+          "density": 0.88,
+          "displace": 0.032,
+          "spin": 1.45,
+          "swirlX": 2.4,
+          "swirlY": 9.8,
+          "rim": 1.95,
+          "heat": "clamp(pow(1 - min(1, age / 5), 2) + 0.24 * pow(1 - min(1, (10 * fract(age / 10)) / 4), 2) + 0.35 * smoothstep(max(1, life - 14), max(2, life - 2), age), 0, 1)",
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "centerClear": 0.0,
+          "coronaOnly": 0,
+          "inner": 0.58,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "wave_far",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.10 + 0.95 * (1 - pow(1 - min(1, (10 * fract(age / 10)) / 4), 3))",
+      "shader": "ki_nova",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * 0.30 * clamp(life - age, 0, 1) * clamp((life - 4) - (age - 10 * fract(age / 10)), 0, 1) * min(1, 0.35 + (10 * fract(age / 10)) * 1.5)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.45,
+        "softFade": 0.7,
+        "cull": false,
+        "params": {
+          "side": 0,
+          "density": 0.16,
+          "rim": 1.25,
+          "heat": "pow(1 - min(1, (10 * fract(age / 10)) / 4.5), 1.8)",
+          "dissolve": "max(pow(clamp(((10 * fract(age / 10)) - 3.8) / min(5.4, max(1.5, life - (age - 10 * fract(age / 10)) - 3.8)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "flowSpeed": 2.2,
+          "contact": 0.85,
+          "inner": 0.22,
+          "seed": "fract(floor(age / 10) * 0.618034 + seed + 0.37)"
+        }
+      }
+    },
+    {
+      "id": "dome_near",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)) + 0.02 * smoothstep(3, 6, age) * sin((age - 4) * 0.6283185)",
+      "shader": "ki_solar_dome",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.55 + age * 1.1)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.88,
+        "softFade": 0.7,
+        "cull": false,
+        "params": {
+          "side": 1,
+          "density": 0.92,
+          "displace": 0.032,
+          "spin": 1.45,
+          "swirlX": 2.4,
+          "swirlY": 9.8,
+          "rim": 2.15,
+          "heat": "clamp(pow(1 - min(1, age / 5), 2) + 0.24 * pow(1 - min(1, (10 * fract(age / 10)) / 4), 2) + 0.35 * smoothstep(max(1, life - 14), max(2, life - 2), age), 0, 1)",
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "centerClear": 0.0,
+          "coronaOnly": 0,
+          "inner": 0.58,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "wave_near",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.10 + 0.95 * (1 - pow(1 - min(1, (10 * fract(age / 10)) / 4), 3))",
+      "shader": "ki_nova",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * 0.30 * clamp(life - age, 0, 1) * clamp((life - 4) - (age - 10 * fract(age / 10)), 0, 1) * min(1, 0.35 + (10 * fract(age / 10)) * 1.5)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.45,
+        "softFade": 0.7,
+        "cull": false,
+        "params": {
+          "side": 1,
+          "density": 0.16,
+          "rim": 1.25,
+          "heat": "pow(1 - min(1, (10 * fract(age / 10)) / 4.5), 1.8)",
+          "dissolve": "max(pow(clamp(((10 * fract(age / 10)) - 3.8) / min(5.4, max(1.5, life - (age - 10 * fract(age / 10)) - 3.8)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "flowSpeed": 2.2,
+          "contact": 0.85,
+          "inner": 0.22,
+          "seed": "fract(floor(age / 10) * 0.618034 + seed + 0.37)"
+        }
+      }
+    },
+    {
+      "id": "corona",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "1.035 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)) + 0.02 * smoothstep(3, 6, age) * sin((age - 4) * 0.6283185))",
+      "shader": "ki_solar_dome",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.45 + age * 0.8)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.65,
+        "softFade": 0.8,
+        "cull": false,
+        "params": {
+          "side": 1,
+          "density": 0.0,
+          "displace": 0.036,
+          "spin": 1.7,
+          "swirlX": 2.6,
+          "swirlY": 9.2,
+          "rim": 3.0,
+          "heat": "0.15",
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "centerClear": 0.0,
+          "coronaOnly": 1,
+          "inner": 0.02,
+          "seed": "fract(seed + 0.21)"
+        }
+      }
+    },
+    {
+      "id": "flame_slash_front",
+      "type": "mesh",
+      "meshType": "RING",
+      "initialRotation": [
+        10,
+        16,
+        -18
+      ],
+      "rotationSpeed": [
+        0.55,
+        0,
+        0
+      ],
+      "scale": "1.34 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.35 + age * 0.4)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.95,
+        "cull": false,
+        "params": {
+          "depthHalf": 1,
+          "isCylinder": 0,
+          "style": 0,
+          "arcs": 2,
+          "spin": 3.8,
+          "width": 0.34,
+          "darkEdge": 0.96,
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "inner": 0.05,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "flame_belt_front",
+      "type": "mesh",
+      "meshType": "CYLINDER",
+      "initialRotation": [
+        130,
+        -20,
+        24
+      ],
+      "rotationSpeed": [
+        -0.45,
+        0,
+        0
+      ],
+      "scale": {
+        "expr": [
+          "2.28 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+          "0.30 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+          "2.28 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))"
+        ]
+      },
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * clamp(life - age, 0, 1) * min(1, 0.35 + age * 0.4)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.90,
+        "cull": false,
+        "params": {
+          "depthHalf": 1,
+          "isCylinder": 1,
+          "style": 0,
+          "arcs": 2,
+          "spin": -3.2,
+          "width": 0.36,
+          "darkEdge": 0.92,
+          "dissolve": "max(pow(clamp((age - (life - min(14, max(4, life * 0.28)))) / min(14, max(4, life * 0.28)), 0, 1), 1.2), pow(1 - fade, 1.1))",
+          "inner": 0.05,
+          "seed": "fract(seed + 0.53)"
+        }
+      }
+    },
+    {
+      "id": "sphere_arcs",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "1.05 * (0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3)))",
+      "shader": "ki_sphere_arcs",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * 0.78 * min(1, age / 3) * pow(clamp((life - age) / min(12, max(3, life * 0.24)), 0, 1), 1.2)",
+      "minQuality": "MEDIUM",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.7,
+        "cull": false,
+        "params": {
+          "count": 3,
+          "thick": 0.013,
+          "amount": "0.30 + 0.26 * pow(1 - min(1, (10 * fract(age / 10)) / 5), 2)",
+          "inner": 0.18,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "embers",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 72,
+      "spawn": {
+        "rate": "vis * fade * clamp(life - age, 0, 1) * 30",
+        "bursts": [
+          [
+            2,
+            20
+          ]
+        ]
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 0.98,
+        "shell": true
+      },
+      "velocity": {
+        "mode": "radial",
+        "speed": [
+          0.16,
+          0.44
+        ]
+      },
+      "life": [
+        1.1,
+        1.8
+      ],
+      "size": [
+        0.014,
+        0.032
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.65,
+      "intensity": 2.9,
+      "modules": [
+        {
+          "type": "buoyancy",
+          "lift": 2.4
+        },
+        {
+          "type": "drag",
+          "k": 1.4
+        },
+        {
+          "type": "turbulence",
+          "strength": 1.7,
+          "frequency": 0.65
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.12,
+            1
+          ],
+          [
+            0.65,
+            0.78
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "sizeOverLife": {
+        "keys": [
+          [
+            0,
+            0.7
+          ],
+          [
+            0.3,
+            1.1
+          ],
+          [
+            1,
+            0.2
+          ]
+        ]
+      },
+      "render": {
+        "mode": "billboard",
+        "sprite": "soft"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.85
+      },
+      "maxDistance": 64
+    },
+    {
+      "id": "haze",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.22 + 0.78 * (1 - pow(1 - min(1, age / 4), 3))",
+      "alpha": "vis * fade * clamp(life - age, 0, 1)",
+      "material": {
+        "distortion": 0.015
+      },
+      "minQuality": "MEDIUM",
+      "maxDistance": 48
+    }
+  ]
+}

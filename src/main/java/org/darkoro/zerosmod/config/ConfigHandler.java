@@ -19,6 +19,9 @@ public final class ConfigHandler {
     ServerWeaponConfig.load(event);
     KiAttackConfig.load(event);
     TpBankConfig.load(event);
+    if (event.getSide().isClient()) {
+      ClientVFXConfig.load(event);
+    }
   }
 
   public static File getConfigDir(FMLPreInitializationEvent event) {

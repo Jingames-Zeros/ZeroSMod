@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "enabled": true,
+  "maxAttacks": 32,
+  "maxDistance": 96,
+  "explosionColorFromAttack": false,
+  "kinds": {
+    "ki.wave": {
+      "mode": "replace", "size2d": 1.0, "size3d": 0.5,
+      "replace": { "suppressOriginalParticles": true, "effects": [
+        { "effect": "zs_dbc:wave_body", "anchor": "beam" },
+        { "effect": "zs_dbc:wave_head", "anchor": "head" },
+        { "effect": "zs_dbc:wave_muzzle", "anchor": "origin" } ] },
+      "destroyer": {
+        "replace": { "suppressOriginalParticles": true, "effects": [
+          { "effect": "zs_dbc:wave_body", "anchor": "beam", "tint": "accent" },
+          { "effect": "zs_dbc:wave_head", "anchor": "head", "tint": "accent" },
+          { "effect": "zs_dbc:wave_muzzle", "anchor": "origin", "tint": "accent" } ] } }
+    },
+    "ki.laser":  {
+      "mode": "replace", "size2d": 0.5, "size3d": 0.5, "inherit": "ki.wave",
+      "replace": { "suppressOriginalParticles": true, "effects": [
+        { "effect": "zs_dbc:beam_body", "anchor": "beam" },
+        { "effect": "zs_dbc:beam_head", "anchor": "head" },
+        { "effect": "zs_dbc:muzzle", "anchor": "origin" } ] },
+      "destroyer": {
+        "replace": { "suppressOriginalParticles": true, "effects": [
+          { "effect": "zs_dbc:beam_body", "anchor": "beam", "tint": "accent" },
+          { "effect": "zs_dbc:beam_head", "anchor": "head", "tint": "accent" },
+          { "effect": "zs_dbc:muzzle", "anchor": "origin", "tint": "accent" } ] } }
+    },
+    "ki.spiral": {
+      "mode": "replace", "size2d": 0.5, "size3d": 0.5, "inherit": "ki.wave",
+      "replace": { "suppressOriginalParticles": true, "effects": [
+        { "effect": "zs_dbc:spiral_body", "anchor": "beam" },
+        { "effect": "zs_dbc:beam_head", "anchor": "head" },
+        { "effect": "zs_dbc:muzzle", "anchor": "origin" } ] },
+      "destroyer": {
+        "replace": { "suppressOriginalParticles": true, "effects": [
+          { "effect": "zs_dbc:spiral_body", "anchor": "beam", "tint": "accent" },
+          { "effect": "zs_dbc:beam_head", "anchor": "head", "tint": "accent" },
+          { "effect": "zs_dbc:muzzle", "anchor": "origin", "tint": "accent" } ] } }
+    },
+
+    "ki.blast": {
+      "mode": "replace", "size2d": 0.5, "size3d": 1.0,
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:ball", "anchor": "head" } ] },
+      "destroyer": {
+        "replace": { "effects": [ { "effect": "zs_dbc:ball", "anchor": "head", "tint": "accent" } ] } },
+      "onDeath": { "effect": "zs_dbc:fizzle", "anchor": "impact", "onlyIfNoExplosion": true }
+    },
+    "ki.large_blast": { "mode": "replace", "size2d": 1.0, "size3d": 1.0, "inherit": "ki.blast" },
+    "ki.barrage": {
+      "mode": "replace", "size2d": 0.25, "size3d": 1.0, "maxInstances": 12,
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:barrage", "anchor": "head" } ] }
+    },
+    "ki.disk": {
+      "mode": "replace", "size2d": 1.0, "size3d": 1.0,
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:disk", "anchor": "head", "orient": "yaw" } ] }
+    },
+    "ki.shield": {
+      "mode": "replace", "size2d": 0.55, "size3d": 0.55,
+      "replace": { "effects": [ { "effect": "zs_dbc:shield", "anchor": "head", "orient": "none" } ] },
+      "destroyer": {
+        "replace": { "effects": [ { "effect": "zs_dbc:shield", "anchor": "head", "orient": "none", "tint": "accent" } ] } }
+    },
+    "ki.explosion": {
+      "mode": "replace", "size2d": 0.55, "size3d": 0.55,
+      "replace": {
+        "effects": [ { "effect": "zs_dbc:aura_burst", "anchor": "head", "orient": "none" } ],
+        "terrain": [
+          { "effect": "zs_dbc:explosion_pulse", "at": "center", "every": 10, "phase": 0, "maxAlive": 3, "firstPower": 1.0, "power": 0.7 },
+          { "effect": "zs_dbc:explosion_edge", "at": "edge", "every": 10, "phase": 4, "perTick": 4, "maxAlive": 12, "firstPower": 0.8, "power": 0.6 },
+          { "effect": "zs_dbc:explosion_edge", "at": "edge", "every": 2, "perTick": 1, "maxAlive": 6, "firstPower": 0.4, "power": 0.3 } ] },
+      "destroyer": {
+        "replace": {
+          "effects": [ { "effect": "zs_dbc:aura_burst", "anchor": "head", "orient": "none", "tint": "accent" } ],
+          "terrain": [
+            { "effect": "zs_dbc:explosion_pulse", "at": "center", "every": 10, "phase": 0, "maxAlive": 3, "firstPower": 1.0, "power": 0.7, "tint": "accent" },
+            { "effect": "zs_dbc:explosion_edge", "at": "edge", "every": 10, "phase": 4, "perTick": 4, "maxAlive": 12, "firstPower": 0.8, "power": 0.6, "tint": "accent" },
+            { "effect": "zs_dbc:explosion_edge", "at": "edge", "every": 2, "perTick": 1, "maxAlive": 6, "firstPower": 0.4, "power": 0.3, "tint": "accent" } ] } }
+    },
+
+    "charge.*": {
+      "mode": "replace",
+      "chargeAnchor": { "point": "front", "distance": 1.0, "height": 0.7, "offset": [0.0, 0.0, 0.0], "clearance": 0.75 },
+      "replace": { "effects": [ { "effect": "zs_dbc:charge", "anchor": "owner" } ] }
+    },
+    "charge.large_blast": { "inherit": "charge.*", "chargeAnchor": { "point": "dbc" } },
+    "charge.shield": {
+      "inherit": "charge.*", "mode": "replace", "chargeAnchor": { "point": "dbc" },
+      "replace": { "effects": [ { "effect": "zs_dbc:charge_shield", "anchor": "owner", "orient": "none" } ] },
+      "destroyer": {
+        "replace": { "effects": [ { "effect": "zs_dbc:charge_shield", "anchor": "owner", "orient": "none", "tint": "accent" } ] } }
+    },
+    "charge.explosion": {
+      "inherit": "charge.*", "mode": "replace", "chargeAnchor": { "point": "dbc" },
+      "replace": { "effects": [ { "effect": "zs_dbc:charge_explosion", "anchor": "owner", "orient": "none" } ] },
+      "destroyer": {
+        "replace": { "effects": [ { "effect": "zs_dbc:charge_explosion", "anchor": "owner", "orient": "none", "tint": "accent" } ] } }
+    },
+
+    "jutsu.wave":  { "mode": "off", "inherit": "ki.wave" },
+    "jutsu.blast": { "mode": "off", "inherit": "ki.blast" },
+    "jutsu.disk":  { "mode": "off", "inherit": "ki.disk" },
+
+    "expl.ki": {
+      "mode": "replace",
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:explosion", "anchor": "impact" } ] }
+    },
+    "expl.ki_block": { "mode": "replace", "inherit": "expl.ki" },
+    "expl.destroyer": {
+      "mode": "replace",
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:explosion_hakai", "anchor": "impact" } ] }
+    },
+    "expl.projectile": {
+      "mode": "replace",
+      "replace": { "suppressOriginalParticles": true, "effects": [ { "effect": "zs_dbc:explosion_small", "anchor": "impact" } ] }
+    },
+    "expl.jutsu": { "mode": "off" },
+    "expl.hand":  { "mode": "off" }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "zs_dbc:lib_beam_streaks",
+  "description": "Include-only piece: particles streaming along a beam.",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "streaks",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 48,
+      "spawn": {
+        "rate": "min(40, 4 * lenN) * (1 - shrink)"
+      },
+      "shape": {
+        "type": "line",
+        "end": {
+          "expr": [
+            "0",
+            "0",
+            "lenN"
+          ]
+        }
+      },
+      "velocity": {
+        "mode": "direction",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "spread": 6,
+        "speed": [
+          6,
+          12
+        ]
+      },
+      "life": [
+        0.15,
+        0.3
+      ],
+      "size": [
+        0.03,
+        0.06
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.5,
+      "intensity": 3.0,
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "render": {
+        "mode": "stretched",
+        "stretch": 0.04,
+        "sprite": "spark"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.5
+      },
+      "maxDistance": 48
+    }
+  ]
+}

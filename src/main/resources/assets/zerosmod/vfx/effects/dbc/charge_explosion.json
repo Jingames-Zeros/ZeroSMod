@@ -1,0 +1,540 @@
+{
+  "id": "zs_dbc:charge_explosion",
+  "description": "Replacement for the explosion technique charge: a rotating, cel-shaded 3D blazing ki sphere surrounding the caster (who stays clearly visible inside) wrapped by detached 3D orbiting anime flame slashes, curved flame tongues and golden speed rings that physically pass behind and in front of the sphere, plus electric arcs, converging sparks and antigravity rising rocks. Smoothly dissolves out on release or cancel via fadeOutTicks. No camera shake.",
+  "duration": 400,
+  "fadeOutTicks": 12,
+  "loop": true,
+  "components": [
+    {
+      "id": "flame_slash_back",
+      "type": "mesh",
+      "meshType": "RING",
+      "initialRotation": [
+        0,
+        20,
+        -24
+      ],
+      "rotationSpeed": [
+        0.6,
+        0,
+        0
+      ],
+      "scale": "1.62 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.72 + 0.28 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.95,
+        "cull": false,
+        "params": {
+          "depthHalf": -1,
+          "isCylinder": 0,
+          "style": 0,
+          "arcs": 2,
+          "spin": 4.5,
+          "width": 0.80,
+          "darkEdge": 0.92,
+          "dissolve": "pow(1 - fade, 1.1)",
+          "inner": 0.05,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "flame_belt_back",
+      "type": "mesh",
+      "meshType": "CYLINDER",
+      "initialRotation": [
+        48,
+        -28,
+        22
+      ],
+      "rotationSpeed": [
+        -0.5,
+        0,
+        0
+      ],
+      "scale": {
+        "expr": [
+          "2.44 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+          "0.86 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+          "2.44 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)"
+        ]
+      },
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.68 + 0.32 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.90,
+        "cull": false,
+        "params": {
+          "depthHalf": -1,
+          "isCylinder": 1,
+          "style": 0,
+          "arcs": 2,
+          "spin": -3.8,
+          "width": 0.74,
+          "darkEdge": 0.80,
+          "dissolve": "pow(1 - fade, 1.1)",
+          "inner": 0.05,
+          "seed": "fract(seed + 0.41)"
+        }
+      }
+    },
+    {
+      "id": "speed_ring_back",
+      "type": "mesh",
+      "meshType": "RING",
+      "initialRotation": [
+        18,
+        36,
+        16
+      ],
+      "scale": "1.52 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.55 + 0.45 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.45,
+        "cull": false,
+        "params": {
+          "depthHalf": -1,
+          "isCylinder": 0,
+          "style": 1,
+          "arcs": 2,
+          "spin": 6.4,
+          "width": 0.50,
+          "darkEdge": 0.0,
+          "dissolve": "pow(1 - fade, 1.1)",
+          "inner": 0.04,
+          "seed": "fract(seed + 0.73)"
+        }
+      }
+    },
+    {
+      "id": "charge_dome_far",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_solar_dome",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.62 + 0.36 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.65,
+        "softFade": 0.55,
+        "cull": false,
+        "params": {
+          "side": 0,
+          "density": 0.56,
+          "displace": 0.018,
+          "spin": 1.8,
+          "swirlX": 2.2,
+          "swirlY": 3.0,
+          "rim": 1.45,
+          "heat": "0.18 + 0.24 * charge",
+          "dissolve": "pow(1 - fade, 1.1)",
+          "centerClear": 0.76,
+          "coronaOnly": 0,
+          "inner": 0.08,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "charge_dome_near",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_solar_dome",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.68 + 0.32 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.78,
+        "softFade": 0.55,
+        "cull": false,
+        "params": {
+          "side": 1,
+          "density": 0.58,
+          "displace": 0.018,
+          "spin": 1.8,
+          "swirlX": 2.2,
+          "swirlY": 3.0,
+          "rim": 1.65,
+          "heat": "0.18 + 0.24 * charge",
+          "dissolve": "pow(1 - fade, 1.1)",
+          "centerClear": 0.76,
+          "coronaOnly": 0,
+          "inner": 0.08,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "flame_slash_front",
+      "type": "mesh",
+      "meshType": "RING",
+      "initialRotation": [
+        0,
+        20,
+        -24
+      ],
+      "rotationSpeed": [
+        0.6,
+        0,
+        0
+      ],
+      "scale": "1.62 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.78 + 0.22 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.0,
+        "cull": false,
+        "params": {
+          "depthHalf": 1,
+          "isCylinder": 0,
+          "style": 0,
+          "arcs": 2,
+          "spin": 4.5,
+          "width": 0.80,
+          "darkEdge": 0.92,
+          "dissolve": "pow(1 - fade, 1.1)",
+          "inner": 0.05,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "flame_belt_front",
+      "type": "mesh",
+      "meshType": "CYLINDER",
+      "initialRotation": [
+        48,
+        -28,
+        22
+      ],
+      "rotationSpeed": [
+        -0.5,
+        0,
+        0
+      ],
+      "scale": {
+        "expr": [
+          "2.44 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+          "0.86 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+          "2.44 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)"
+        ]
+      },
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.72 + 0.28 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.95,
+        "cull": false,
+        "params": {
+          "depthHalf": 1,
+          "isCylinder": 1,
+          "style": 0,
+          "arcs": 2,
+          "spin": -3.8,
+          "width": 0.74,
+          "darkEdge": 0.80,
+          "dissolve": "pow(1 - fade, 1.1)",
+          "inner": 0.05,
+          "seed": "fract(seed + 0.41)"
+        }
+      }
+    },
+    {
+      "id": "speed_ring_front",
+      "type": "mesh",
+      "meshType": "RING",
+      "initialRotation": [
+        18,
+        36,
+        16
+      ],
+      "scale": "1.52 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_orbit_flame",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.60 + 0.40 * charge)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.5,
+        "cull": false,
+        "params": {
+          "depthHalf": 1,
+          "isCylinder": 0,
+          "style": 1,
+          "arcs": 2,
+          "spin": 6.4,
+          "width": 0.50,
+          "darkEdge": 0.0,
+          "dissolve": "pow(1 - fade, 1.1)",
+          "inner": 0.04,
+          "seed": "fract(seed + 0.73)"
+        }
+      }
+    },
+    {
+      "id": "charge_arcs",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "1.07 * max(1.15 + 0.95 * charge, size * 0.55) / max(size, 0.25)",
+      "shader": "ki_sphere_arcs",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * (0.48 + 0.42 * charge)",
+      "minQuality": "MEDIUM",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.75,
+        "cull": false,
+        "params": {
+          "count": 3,
+          "thick": 0.016,
+          "amount": "0.22 + 0.36 * charge",
+          "inner": 0.05,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "inflow",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 48,
+      "spawn": {
+        "rate": "(10 + 34 * charge) * fade"
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 1.5,
+        "shell": true
+      },
+      "velocity": {
+        "mode": "none"
+      },
+      "life": [
+        0.35,
+        0.55
+      ],
+      "size": [
+        0.022,
+        0.048
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.72,
+      "intensity": 2.7,
+      "modules": [
+        {
+          "type": "attract",
+          "strength": 8,
+          "killRadius": 0.08
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            1,
+            0.5
+          ]
+        ]
+      },
+      "render": {
+        "mode": "stretched",
+        "stretch": 0.045,
+        "sprite": "spark"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.75
+      },
+      "maxDistance": 40
+    },
+    {
+      "id": "rising_debris",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 24,
+      "spawn": {
+        "rate": "(4 + 12 * charge) * fade"
+      },
+      "shape": {
+        "type": "ring",
+        "radius": 1.35
+      },
+      "offset": [
+        0,
+        -0.55,
+        0
+      ],
+      "velocity": {
+        "mode": "direction",
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "spread": 18,
+        "speed": [
+          0.35,
+          0.95
+        ]
+      },
+      "life": [
+        0.9,
+        1.6
+      ],
+      "size": [
+        0.042,
+        0.088
+      ],
+      "rotation": [
+        0,
+        360
+      ],
+      "spin": [
+        -160,
+        160
+      ],
+      "color": [
+        0.52,
+        0.48,
+        0.43
+      ],
+      "modules": [
+        {
+          "type": "buoyancy",
+          "lift": 1.1
+        },
+        {
+          "type": "vortex",
+          "strength": 1.5,
+          "pull": 0.22
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.12,
+            1
+          ],
+          [
+            0.78,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "sizeOverLife": {
+        "keys": [
+          [
+            0,
+            0.4
+          ],
+          [
+            0.18,
+            1.0
+          ],
+          [
+            0.82,
+            0.9
+          ],
+          [
+            1,
+            0.1
+          ]
+        ]
+      },
+      "render": {
+        "mode": "mesh",
+        "mesh": "LOW_POLY_ROCK",
+        "lit": true
+      },
+      "maxDistance": 36
+    }
+  ]
+}

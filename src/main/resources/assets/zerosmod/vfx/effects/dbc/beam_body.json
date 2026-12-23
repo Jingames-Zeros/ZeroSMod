@@ -1,0 +1,100 @@
+{
+  "id": "zs_dbc:beam_body",
+  "description": "Replacement beam body (anchor beam).",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "sheath",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.36 * (0.92 + 0.08 * sin(age * 2.1))",
+          "0.36 * (0.92 + 0.08 * sin(age * 2.1))",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "0.95 * vis",
+      "shader": "ki_wave_beam",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.95,
+        "softFade": 0.5,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": 0,
+          "speed": 16.0,
+          "core": 0.16,
+          "darkEdge": 0.85,
+          "flameCoat": 0,
+          "seed": "seed"
+        }
+      },
+      "tint": "primary",
+      "tintMix": 1.0
+    },
+    {
+      "id": "core",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.16",
+          "0.16",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "alpha": "vis",
+      "shader": "ki_wave_beam",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.55,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": 0,
+          "speed": 20.0,
+          "core": 0.98,
+          "darkEdge": 0.08,
+          "flameCoat": 0,
+          "seed": "seed"
+        }
+      },
+      "tint": "primary",
+      "tintMix": 1.0
+    },
+    {
+      "id": "haze",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.6",
+          "0.6",
+          "lenN"
+        ]
+      },
+      "alpha": "vis * (1 - 0.5 * shrink)",
+      "material": {
+        "distortion": 0.022
+      },
+      "minQuality": "HIGH",
+      "maxDistance": 48
+    },
+    {
+      "include": "zs_dbc:lib_beam_streaks"
+    }
+  ]
+}

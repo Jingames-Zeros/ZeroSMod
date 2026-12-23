@@ -1,0 +1,81 @@
+{
+  "id": "zs_dbc:disk",
+  "description": "Replacement Kienzan disk (anchor head, orient yaw): a thin 3D lens of ki with a white-hot centre and spiral streaks, a jagged saw edge spinning around it, sparks flung off the edge and a short trail.",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "edge",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": [0.53, 0.03, 0.53],
+      "shader": "ki_disk",
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.3,
+        "cull": false,
+        "params": { "part": 1, "spin": 2.2, "teeth": 22, "inner": 0.78, "heat": 0, "seed": "seed" }
+      }
+    },
+    {
+      "id": "body",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": [0.42, 0.045, 0.42],
+      "shader": "ki_disk",
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.5,
+        "cull": false,
+        "params": { "part": 0, "spin": 2.2, "teeth": 22, "inner": 0.78, "heat": "max(0, 1 - age / 6)", "seed": "seed" }
+      }
+    },
+    {
+      "id": "sparks",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 40,
+      "spawn": { "rate": 30 },
+      "shape": { "type": "ring", "radius": 0.5 },
+      "velocity": { "mode": "radial", "speed": [2, 5] },
+      "life": [0.1, 0.22],
+      "size": [0.025, 0.05],
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 0.55,
+      "intensity": 3.0,
+      "modules": [ { "type": "drag", "k": 3.0 } ],
+      "alphaOverLife": { "keys": [[0, 1], [1, 0]] },
+      "render": { "mode": "stretched", "stretch": 0.05, "sprite": "spark" },
+      "material": { "blend": "ADDITIVE", "glow": 2.0 },
+      "maxDistance": 48
+    },
+    {
+      "id": "trail",
+      "type": "trail",
+      "length": 5,
+      "width": 1.0,
+      "minDistance": 0.05,
+      "resetDistance": 6,
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "intensity": 1.6,
+      "widthOverLength": { "keys": [[0, 1], [1, 0]] },
+      "alphaOverLength": { "keys": [[0, 0.6], [1, 0]] },
+      "sprite": "soft",
+      "material": { "blend": "NORMAL", "glow": 1.2 },
+      "minQuality": "MEDIUM",
+      "maxDistance": 64
+    }
+  ]
+}

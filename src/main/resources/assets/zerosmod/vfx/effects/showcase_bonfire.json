@@ -1,0 +1,99 @@
+{
+  "id": "showcase_bonfire",
+  "duration": 120,
+  "loop": true,
+  "components": [
+    {
+      "id": "flames",
+      "type": "emitter",
+      "capacity": 600,
+      "spawn": { "rate": 90 },
+      "shape": { "type": "disc", "radius": 0.55, "axis": [0, 1, 0] },
+      "velocity": { "mode": "direction", "direction": [0, 1, 0], "spread": 12, "speed": [1.2, 2.2] },
+      "life": [0.55, 0.9],
+      "size": [0.55, 0.85],
+      "rotation": [-15, 15],
+      "color": { "random": [[1.0, 0.55, 0.12], [1.0, 0.35, 0.05]] },
+      "intensity": 1.6,
+      "modules": [
+        { "type": "buoyancy", "lift": 2.5 },
+        { "type": "turbulence", "strength": 1.6, "frequency": 0.9, "speed": 1.2 },
+        { "type": "drag", "k": 1.2 }
+      ],
+      "sizeOverLife": { "keys": [[0, 0.5], [0.3, 1.0], [1, 0.25]] },
+      "colorOverLife": { "gradient": [[0, 1.3, 1.1, 0.7], [0.35, 1.0, 0.6, 0.2], [1, 0.6, 0.12, 0.05]] },
+      "render": { "mode": "billboard", "sprite": "flame" },
+      "material": { "blend": "ADDITIVE", "glow": 1.2, "softFade": 0.4 }
+    },
+    {
+      "id": "sparks",
+      "type": "emitter",
+      "capacity": 300,
+      "spawn": { "rate": 14 },
+      "shape": { "type": "disc", "radius": 0.4 },
+      "velocity": { "mode": "direction", "direction": [0, 1, 0], "spread": 35, "speed": [3.5, 6.0] },
+      "life": [1.2, 2.2],
+      "size": [0.05, 0.08],
+      "color": [1.0, 0.65, 0.2],
+      "intensity": 3.0,
+      "modules": [
+        { "type": "gravity", "g": 6.0 },
+        { "type": "turbulence", "strength": 3.0, "frequency": 0.6 },
+        { "type": "collide_world", "bounce": 0.45, "friction": 0.3 }
+      ],
+      "colorOverLife": { "gradient": [[0, 1.4, 1.2, 0.8], [0.5, 1.0, 0.5, 0.15], [1, 0.6, 0.12, 0.02]] },
+      "render": { "mode": "stretched", "stretch": 0.05 },
+      "material": { "blend": "ADDITIVE", "glow": 2.0 },
+      "events": [
+        {
+          "on": "collision", "count": 3, "inherit": 0.25, "maxPerParticle": 1,
+          "emitter": {
+            "capacity": 300,
+            "shape": "point",
+            "velocity": { "mode": "radial", "speed": [0.6, 1.6] },
+            "life": [0.2, 0.45], "size": [0.03, 0.05],
+            "color": [1.0, 0.8, 0.4], "intensity": 3.0,
+            "modules": [ { "type": "gravity", "g": 8 } ],
+            "render": { "mode": "stretched", "stretch": 0.04 },
+            "material": { "blend": "ADDITIVE", "glow": 2.0 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "heat_shimmer",
+      "type": "emitter",
+      "capacity": 80,
+      "spawn": { "rate": 14 },
+      "shape": { "type": "disc", "radius": 0.5, "offset": [0, 1.0, 0] },
+      "velocity": { "mode": "direction", "direction": [0, 1, 0], "spread": 10, "speed": [1.2, 1.8] },
+      "life": [1.0, 1.4],
+      "size": [1.4, 1.8],
+      "sizeOverLife": { "keys": [[0, 0.6], [1, 1.4]] },
+      "alphaOverLife": { "keys": [[0, 0], [0.2, 1], [1, 0]] },
+      "material": { "distortion": 0.035 }
+    },
+    {
+      "id": "smoke",
+      "type": "emitter",
+      "capacity": 200,
+      "spawn": { "rate": 9 },
+      "shape": { "type": "disc", "radius": 0.5, "offset": [0, 1.4, 0] },
+      "velocity": { "mode": "direction", "direction": [0, 1, 0], "spread": 18, "speed": [0.6, 1.0] },
+      "life": [3.0, 4.5],
+      "size": [1.0, 1.4],
+      "rotation": [0, 360],
+      "spin": [-25, 25],
+      "color": [0.22, 0.2, 0.19],
+      "modules": [
+        { "type": "buoyancy", "lift": 0.8 },
+        { "type": "turbulence", "strength": 0.8, "frequency": 0.35 },
+        { "type": "wind", "vector": [0.8, 0, 0.3], "gust": 0.6, "response": 0.4 }
+      ],
+      "sizeOverLife": { "keys": [[0, 0.6], [1, 2.6]], "easing": "OUT_QUAD" },
+      "alphaOverLife": { "keys": [[0, 0], [0.15, 0.55], [1, 0]] },
+      "render": { "sprite": "smoke", "lit": true },
+      "material": { "blend": "NORMAL", "softFade": 0.8 }
+    }
+  ]
+}

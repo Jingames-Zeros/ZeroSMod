@@ -1,0 +1,264 @@
+{
+  "id": "zs_dbc:spiral_body",
+  "description": "Replacement spiral beam (Special Beam Cannon, anchor beam): bright core and sheath, coiling energy in a darker shade of the attack colour, electric arcs, streaks and heat haze.",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "sheath",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.26",
+          "0.26",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "0.95 * vis",
+      "shader": "ki_wave_beam",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.95,
+        "softFade": 0.5,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": 0,
+          "speed": 18.0,
+          "core": 0.16,
+          "darkEdge": 0.85,
+          "flameCoat": 0,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "core",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.12",
+          "0.12",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis",
+      "shader": "ki_wave_beam",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.55,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": 0,
+          "speed": 22.0,
+          "core": 0.98,
+          "darkEdge": 0.08,
+          "flameCoat": 0,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.45",
+          "0.45",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "1.0 * vis * (1 - 0.7 * shrink)",
+      "shader": "spiral_wrap",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.0,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "turns": 0.38,
+          "strands": 2.0,
+          "width": 0.24,
+          "speed": 2.2,
+          "shade": 0.55
+        }
+      }
+    },
+    {
+      "id": "wrap_outer",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.65",
+          "0.65",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "0.85 * vis * (1 - 0.8 * shrink)",
+      "shader": "spiral_wrap",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 0.3,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "turns": 0.32,
+          "strands": 1.0,
+          "width": 0.2,
+          "speed": -1.4,
+          "shade": 0.5
+        }
+      },
+      "minQuality": "MEDIUM"
+    },
+    {
+      "id": "arcs",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.75",
+          "0.75",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * (1 - shrink)",
+      "shader": "electric_arcs",
+      "minQuality": "MEDIUM",
+      "maxDistance": 64,
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.4,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "count": 3.0,
+          "thick": 0.04,
+          "amount": 0.7
+        }
+      }
+    },
+    {
+      "id": "arcs_wide",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "1.05",
+          "1.05",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "0.7 * vis * (1 - shrink)",
+      "shader": "electric_arcs",
+      "minQuality": "HIGH",
+      "maxDistance": 48,
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.1,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "count": 2.0,
+          "thick": 0.03,
+          "amount": 0.5
+        }
+      }
+    },
+    {
+      "id": "halo",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.9",
+          "0.9",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.9,
+      "alpha": "0.22 * vis * (1 - 0.6 * shrink)",
+      "shader": "soft_halo",
+      "minQuality": "MEDIUM",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.0,
+        "glowOnly": true
+      }
+    },
+    {
+      "id": "haze",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.7",
+          "0.7",
+          "lenN"
+        ]
+      },
+      "alpha": "vis * (1 - 0.5 * shrink)",
+      "material": {
+        "distortion": 0.02
+      },
+      "minQuality": "HIGH",
+      "maxDistance": 48
+    },
+    {
+      "include": "zs_dbc:lib_beam_streaks"
+    }
+  ]
+}

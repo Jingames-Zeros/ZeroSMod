@@ -23,6 +23,8 @@ import org.darkoro.zerosmod.blocks.ModBlocks;
 import org.darkoro.zerosmod.client.JRMCoreRacePatch;
 import org.darkoro.zerosmod.command.CommandZSMod;
 import org.darkoro.zerosmod.config.BiomeConfig;
+import org.darkoro.zerosmod.config.ConfigHandler;
+import org.darkoro.zerosmod.dbcvfx.DbcVfxServer;
 import org.darkoro.zerosmod.config.ServerWeaponConfig;
 import org.darkoro.zerosmod.dome.EnergyDomeEventHooks;
 import org.darkoro.zerosmod.event.KiAttackGuard;
@@ -30,6 +32,10 @@ import org.darkoro.zerosmod.event.SaiyanMasteryMergeEvent;
 import org.darkoro.zerosmod.formdrain.CustomFormDrainEventHooks;
 import org.darkoro.zerosmod.it.InstantTransmissionEventHooks;
 import org.darkoro.zerosmod.transformation.CustomFormTransformationEventHooks;
+import org.darkoro.zerosmod.vfx.VFXEngine;
+import org.darkoro.zerosmod.vfx.network.PacketVFX;
+import org.darkoro.zerosmod.vfx.network.PacketVFXSchematicSync;
+import org.darkoro.zerosmod.vfx.network.PacketVFXVirtualEntity;
 import org.darkoro.zerosmod.network.NetworkHandler;
 import org.darkoro.zerosmod.network.SyncKiAttackStatePacket;
 import org.darkoro.zerosmod.network.RaceStatResponse;
@@ -67,6 +73,8 @@ public class CommonProxy {
     ModBlocks.registerAll();
     ModDimensions.registerAll();
     NetworkHandler.init();
+    VFXEngine.preInit(event);
+    DbcVfxServer.preInit(ConfigHandler.getConfigDir(event));
     TpBankNetwork.initialize();
   }
 
@@ -113,6 +121,8 @@ public class CommonProxy {
 
   public void serverStarting(FMLServerStartingEvent event) {
     event.registerServerCommand(new CommandZSMod());
+    VFXEngine.serverStarting(event);
+    DbcVfxServer.load();
   }
 
   public void serverStopping(FMLServerStoppingEvent event) {
@@ -133,6 +143,15 @@ public class CommonProxy {
   public void receiveRebirthSnapshot(RebirthSnapshot packet, INetHandler connection) {}
 
   public void receiveDBCAEditorSnapshot(DBCAEditorSnapshot packet, INetHandler connection) {}
+
+  public void handleVfxCommand(PacketVFX packet) {}
+
+  public void handleVfxSchematicSync(PacketVFXSchematicSync packet) {}
+
+  public void handleVfxVirtualEntity(PacketVFXVirtualEntity packet) {}
+
+  /** DBC visuals mapping received from the server (client only; called on the network thread). */
+  public void handleDbcVfxConfig(String json) {}
 
   public void receiveTpBankSnapshot(TpBankSnapshot packet, INetHandler connection) {}
 

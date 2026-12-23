@@ -1,0 +1,264 @@
+{
+  "id": "zs_dbc:wave_body",
+  "description": "Clean anime Kamehameha / energy wave body (anchor beam), sized 1:1 with DBC's wave width: incandescent core, crisp 3-tone cel-shaded streaming plasma sheath, subtle tight bloom halo and heat haze. Dissolves via fadeOutTicks into a shimmering chain of aligned round plasma beads and lingering floating energy motes.",
+  "duration": 400,
+  "fadeOutTicks": 18,
+  "loop": true,
+  "components": [
+    {
+      "id": "beam_flame_coat",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.27 * (0.94 + 0.06 * sin(age * 2.8))",
+          "0.27 * (0.94 + 0.06 * sin(age * 2.8))",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "0.92 * vis * pow(fade, 0.55)",
+      "shader": "ki_wave_beam",
+      "minQuality": "MEDIUM",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.05,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": "max(0.32 * shrink, pow(1 - fade, 0.75))",
+          "speed": 18.0,
+          "core": 0.16,
+          "darkEdge": 0.72,
+          "flameCoat": 1,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "beam_sheath",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.21 * (0.95 + 0.05 * sin(age * 2.2))",
+          "0.21 * (0.95 + 0.05 * sin(age * 2.2))",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * (0.96 * pow(fade, 0.42))",
+      "shader": "ki_wave_beam",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.95,
+        "softFade": 0.3,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": "max(0.28 * shrink, pow(1 - fade, 0.82))",
+          "speed": 15.0,
+          "core": 0.22,
+          "darkEdge": 0.80,
+          "flameCoat": 0,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "beam_core",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.105",
+          "0.105",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * pow(fade, 0.36)",
+      "shader": "ki_wave_beam",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.75,
+        "cull": false,
+        "params": {
+          "len": "lenN",
+          "dissolve": "max(0.22 * shrink, pow(1 - fade, 0.88))",
+          "speed": 19.5,
+          "core": 0.98,
+          "darkEdge": 0.10,
+          "flameCoat": 0,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "beam_halo",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.33",
+          "0.33",
+          "lenN"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.95,
+      "alpha": "0.28 * vis * fade * (1 - 0.5 * shrink)",
+      "shader": "soft_halo",
+      "minQuality": "MEDIUM",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 0.95,
+        "glowOnly": true
+      }
+    },
+    {
+      "id": "haze",
+      "type": "mesh",
+      "meshType": "BEAM_TUBE",
+      "scale": {
+        "expr": [
+          "0.29",
+          "0.29",
+          "lenN"
+        ]
+      },
+      "alpha": "vis * fade * (1 - 0.5 * shrink)",
+      "material": {
+        "distortion": 0.018
+      },
+      "minQuality": "HIGH",
+      "maxDistance": 48
+    },
+    {
+      "id": "dissolve_motes",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 160,
+      "spawn": {
+        "rate": "min(165, 19.0 * lenN) * 4 * fade * (1 - fade)"
+      },
+      "shape": {
+        "type": "line",
+        "end": {
+          "expr": [
+            "0",
+            "0",
+            "lenN"
+          ]
+        }
+      },
+      "velocity": {
+        "mode": "radial",
+        "speed": [
+          0.55,
+          1.75
+        ]
+      },
+      "life": [
+        0.90,
+        1.60
+      ],
+      "size": [
+        0.045,
+        0.095
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.62,
+      "intensity": 3.4,
+      "modules": [
+        {
+          "type": "drag",
+          "k": 1.35
+        },
+        {
+          "type": "buoyancy",
+          "lift": 0.38
+        },
+        {
+          "type": "turbulence",
+          "strength": 1.05,
+          "frequency": 0.85
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.06,
+            1
+          ],
+          [
+            0.70,
+            0.88
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "sizeOverLife": {
+        "keys": [
+          [
+            0,
+            0.65
+          ],
+          [
+            0.22,
+            1.10
+          ],
+          [
+            1,
+            0.18
+          ]
+        ]
+      },
+      "render": {
+        "mode": "billboard",
+        "sprite": "soft"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 2.1
+      },
+      "maxDistance": 56
+    }
+  ]
+}

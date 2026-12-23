@@ -15,3 +15,6 @@ tile.pitclouds.name=Pitclouds
 key.zerosmod.spiritcontrol_gui=Open the Spirit Control Menu
 key.categories.zerosmod=Zero S Keybinds
 key.zerosmod.charge_spirit=Activate your Spirit Control Ability
+options.zerosmod.ki_attacks=Ki Attacks
+options.zerosmod.ki_attacks.vfx=VFX Replace
+options.zerosmod.ki_attacks.dbc=DBC

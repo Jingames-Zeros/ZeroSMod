@@ -1,0 +1,79 @@
+{
+  "id": "zs_dbc:wave_head",
+  "description": "Clean anime Kamehameha / energy wave head (anchor head), sized to match DBC's beam tip: sleek cel-shaded plasma spearhead and incandescent inner core, dissolving smoothly into curling anime wisps via fadeOutTicks.",
+  "duration": 400,
+  "fadeOutTicks": 18,
+  "loop": true,
+  "components": [
+    {
+      "id": "head_outer",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": {
+        "expr": [
+          "0.27 * (1 - 0.55 * shrink)",
+          "0.27 * (1 - 0.55 * shrink)",
+          "0.46 * (1 - 0.55 * shrink)"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "0.96 * vis * pow(fade, 0.40)",
+      "shader": "ki_wave_flare",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.15,
+        "cull": false,
+        "params": {
+          "displace": 0.18,
+          "speed": 3.6,
+          "core": 0.42,
+          "petals": 0.55,
+          "dissolve": "max(0.28 * shrink, pow(1 - fade, 0.85))",
+          "isDome": 0,
+          "seed": "seed"
+        }
+      }
+    },
+    {
+      "id": "head_core",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": {
+        "expr": [
+          "0.14 * (1 - 0.55 * shrink)",
+          "0.14 * (1 - 0.55 * shrink)",
+          "0.27 * (1 - 0.55 * shrink)"
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * pow(fade, 0.45)",
+      "shader": "ki_wave_flare",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.80,
+        "cull": false,
+        "params": {
+          "displace": 0.08,
+          "speed": 3.0,
+          "core": 0.96,
+          "petals": 0.22,
+          "dissolve": "max(0.30 * shrink, pow(1 - fade, 0.88))",
+          "isDome": 0,
+          "seed": "fract(seed + 0.53)"
+        }
+      }
+    }
+  ]
+}

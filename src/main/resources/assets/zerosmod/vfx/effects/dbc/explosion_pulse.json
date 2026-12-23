@@ -1,0 +1,100 @@
+{
+  "id": "zs_dbc:explosion_pulse",
+  "description": "Ground impact of one wave of the explosion technique (instance scale = radius of the disc the dome cuts into the ground; power = strength, 1 for the first wave): started with each wave, its ring runs out to the dome edge in about 4 ticks like the sphere above it, with a short flash, a glow pool and an air shock. No camera shake.",
+  "duration": 16,
+  "loop": false,
+  "components": [
+    {
+      "id": "flash",
+      "type": "mesh",
+      "meshType": "BILLBOARD_QUAD",
+      "endTick": 5,
+      "offset": [
+        0,
+        0.3,
+        0
+      ],
+      "scale": "min(0.3, 1.8 / max(size, 0.5)) * (1 + 1.2 * p)",
+      "alpha": "vis * 0.8 * power * (1 - p) * (1 - p)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_flash",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.25,
+        "cull": false
+      }
+    },
+    {
+      "id": "ring",
+      "type": "mesh",
+      "meshType": "PLANE",
+      "endTick": 14,
+      "offset": [
+        0,
+        0.06,
+        0
+      ],
+      "scale": "2.44 * (0.1 + 0.9 * (1 - pow(1 - min(1, p * 14 / 4.5), 3)))",
+      "alpha": "vis * (0.3 + 0.4 * power) * pow(1 - p, 1.4)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.0,
+        "cull": false
+      }
+    },
+    {
+      "id": "pool",
+      "type": "mesh",
+      "meshType": "PLANE",
+      "endTick": 10,
+      "minQuality": "MEDIUM",
+      "offset": [
+        0,
+        0.04,
+        0
+      ],
+      "scale": "1.6 * (0.3 + 0.7 * min(1, p * 2.5))",
+      "alpha": "vis * 0.22 * (0.4 + 0.6 * power) * (1 - p)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_flash",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 0.6,
+        "cull": false
+      }
+    },
+    {
+      "id": "air_shock",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "endTick": 8,
+      "minQuality": "MEDIUM",
+      "scale": "0.5 * (0.3 + 0.7 * (1 - pow(1 - p, 3)))",
+      "alpha": "power * pow(1 - p, 1.5)",
+      "material": {
+        "distortion": 0.02
+      },
+      "maxDistance": 64
+    }
+  ]
+}

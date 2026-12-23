@@ -1,0 +1,230 @@
+{
+  "id": "zs_dbc:explosion_edge",
+  "description": "Impact where the dome of the explosion technique meets the terrain (instance scale = impact size in blocks; power = strength): a small KiGlow flash and ring, a puff of dust and a few sparks. Repeated around the dome edge while it touches the ground. No camera shake.",
+  "duration": 30,
+  "loop": false,
+  "components": [
+    {
+      "id": "flash",
+      "type": "mesh",
+      "meshType": "BILLBOARD_QUAD",
+      "endTick": 5,
+      "offset": [
+        0,
+        0.2,
+        0
+      ],
+      "scale": "1.1 * (1 + p)",
+      "alpha": "vis * power * (1 - p) * (1 - p)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_flash",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.2,
+        "cull": false
+      }
+    },
+    {
+      "id": "ring",
+      "type": "mesh",
+      "meshType": "PLANE",
+      "endTick": 12,
+      "offset": [
+        0,
+        0.06,
+        0
+      ],
+      "scale": "2.6 * (0.3 + 0.7 * (1 - pow(1 - p, 3)))",
+      "alpha": "vis * (0.4 + 0.6 * power) * pow(1 - p, 1.5)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.0,
+        "cull": false
+      }
+    },
+    {
+      "id": "dust",
+      "type": "emitter",
+      "capacity": 6,
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "spawn": {
+        "bursts": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 0.15
+      },
+      "velocity": {
+        "mode": "radial",
+        "speed": [
+          0.4,
+          1.0
+        ]
+      },
+      "life": [
+        0.9,
+        1.5
+      ],
+      "size": [
+        0.5,
+        0.8
+      ],
+      "rotation": [
+        0,
+        360
+      ],
+      "color": [
+        0.52,
+        0.48,
+        0.44
+      ],
+      "modules": [
+        {
+          "type": "buoyancy",
+          "lift": 0.4
+        },
+        {
+          "type": "drag",
+          "k": 1.6
+        }
+      ],
+      "sizeOverLife": {
+        "keys": [
+          [
+            0,
+            0.6
+          ],
+          [
+            1,
+            1.6
+          ]
+        ]
+      },
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0.4
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "render": {
+        "sprite": "smoke",
+        "lit": true
+      },
+      "material": {
+        "blend": "NORMAL",
+        "softFade": 1.0
+      },
+      "maxDistance": 64
+    },
+    {
+      "id": "sparks",
+      "type": "emitter",
+      "capacity": 8,
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "spawn": {
+        "bursts": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 0.1
+      },
+      "velocity": {
+        "mode": "direction",
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "spread": 55,
+        "speed": [
+          2,
+          5
+        ]
+      },
+      "life": [
+        0.3,
+        0.6
+      ],
+      "size": [
+        0.03,
+        0.06
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.5,
+      "intensity": 2.5,
+      "modules": [
+        {
+          "type": "gravity",
+          "g": 9.8
+        },
+        {
+          "type": "drag",
+          "k": 1.0
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "render": {
+        "mode": "stretched",
+        "stretch": 0.035,
+        "sprite": "spark"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.5
+      },
+      "maxDistance": 48
+    }
+  ]
+}

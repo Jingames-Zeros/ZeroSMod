@@ -1,0 +1,128 @@
+{
+  "id": "cataclysm_explosion",
+  "duration": 60,
+  "loop": false,
+  "trackingRadius": 256.0,
+  "components": [
+    {
+      "type": "impact_frame",
+      "impactType": "HATCHED_STAR",
+      "sequence": true,
+      "triggerTick": 1,
+      "durationTicks": 6,
+      "focus": [0.5, 0.5]
+    },
+    {
+      "type": "camera_shake",
+      "trauma": 1.0,
+      "punch": 1.4,
+      "fovKick": 26.0,
+      "innerRadius": 4.0,
+      "outerRadius": 64.0,
+      "shockSpeed": 32.0,
+      "continuous": false
+    },
+    {
+      "type": "distortion",
+      "startRadius": 0.8,
+      "endRadius": 24.0,
+      "strength": 0.09
+    },
+    {
+      "type": "mesh",
+      "meshType": "DOME",
+      "shader": "blast_dome",
+      "scale": {
+        "start": [0.8, 0.8, 0.8],
+        "end": [22.0, 22.0, 22.0],
+        "easing": "OUT_EXPO"
+      },
+      "alpha": {
+        "start": 1.0,
+        "end": 0.0,
+        "easing": "LINEAR"
+      },
+      "color": [0.15, 0.65, 1.0],
+      "hotCoreColor": [1.0, 0.95, 0.75],
+      "rimColor": [0.45, 0.85, 1.0],
+      "rimPower": 2.5,
+      "noiseSpeed": 1.5,
+      "noiseScale": 3.0,
+      "erode": 0.28,
+      "billow": 0.16,
+      "contact": 0.75,
+      "bloomMultiplier": 2.2,
+      "blendMode": "PREMULTIPLIED_ALPHA",
+      "depthMask": false
+    },
+    {
+      "type": "mesh",
+      "meshType": "DISC",
+      "shader": "disc_shock",
+      "scale": {
+        "start": [0.6, 0.6, 0.6],
+        "end": [36.0, 36.0, 36.0],
+        "easing": "OUT_QUAD"
+      },
+      "alpha": {
+        "start": 1.0,
+        "end": 0.0,
+        "easing": "IN_QUAD"
+      },
+      "color": [0.18, 0.75, 1.0],
+      "hotCoreColor": [1.0, 1.0, 1.0],
+      "rimColor": [0.3, 0.85, 1.0],
+      "initialRotation": [90.0, 0.0, 0.0],
+      "bloomMultiplier": 1.8,
+      "blendMode": "ADDITIVE",
+      "depthMask": false
+    },
+    {
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "shader": "billow_smoke",
+      "scale": {
+        "start": [1.5, 1.5, 1.5],
+        "end": [16.0, 16.0, 16.0],
+        "easing": "OUT_CUBIC"
+      },
+      "alpha": {
+        "start": 0.0,
+        "end": 0.95,
+        "easing": "IN_OUT_QUAD"
+      },
+      "color": [0.48, 0.45, 0.52],
+      "hotCoreColor": [1.0, 0.95, 0.75],
+      "rimColor": [0.24, 0.14, 0.38],
+      "blendMode": "PREMULTIPLIED_ALPHA",
+      "cullFace": false,
+      "depthMask": false
+    },
+    {
+      "type": "particle",
+      "particleType": "NEEDLE",
+      "spawnRate": 16,
+      "emissionRadius": 16.0,
+      "baseSpeed": 2.2,
+      "stretchFactor": 4.5,
+      "color": [1.0, 0.88, 0.4]
+    },
+    {
+      "type": "floating_debris",
+      "maxRocks": 12,
+      "radius": 7.5,
+      "debrisType": "LOW_POLY_ROCK",
+      "color": [0.55, 0.50, 0.45]
+    },
+    {
+      "type": "lightning",
+      "mode": "RADIAL_GROUND",
+      "arcCount": 14,
+      "radius": 8.5,
+      "height": 6.0,
+      "color": [0.4, 0.85, 1.0],
+      "coreColor": [1.0, 1.0, 1.0],
+      "width": 0.14
+    }
+  ]
+}

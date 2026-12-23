@@ -1,0 +1,49 @@
+{
+  "id": "zs_dbc:muzzle",
+  "description": "Replacement flare at the caster's hands (anchor origin).",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "orb",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.4 + 0.04 * sin(age * 1.3)",
+      "towardCamera": 0.0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "0.9 * vis * (1 - shrink)",
+      "shader": "anime_energy_orb",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.6
+      }
+    },
+    {
+      "id": "core",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.22",
+      "towardCamera": 0.3,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.3,
+      "alpha": "0.9 * vis * (1 - shrink)",
+      "shader": "energy_core",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 2.0
+      },
+      "minQuality": "MEDIUM"
+    }
+  ]
+}

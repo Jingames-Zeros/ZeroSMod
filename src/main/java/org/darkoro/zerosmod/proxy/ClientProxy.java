@@ -2,6 +2,7 @@ package org.darkoro.zerosmod.proxy;
 
 import JinRyuu.JRMCore.entity.EntityEnergyAtt;
 import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -19,6 +20,7 @@ import org.darkoro.zerosmod.client.PhylacterySkyRenderer;
 import org.darkoro.zerosmod.client.ZSTabOverlayHandler;
 import org.darkoro.zerosmod.client.RaceStatEditorClient;
 import org.darkoro.zerosmod.dbcarmor.editor.DBCAEditorClient;
+import org.darkoro.zerosmod.dbcvfx.client.DbcVfxClient;
 import org.darkoro.zerosmod.dbcarmor.editor.DBCAEditorNetwork;
 import org.darkoro.zerosmod.dbcarmor.editor.DBCAEditorSnapshot;
 import org.darkoro.zerosmod.network.RaceStatResponse;
@@ -35,6 +37,10 @@ import org.darkoro.zerosmod.screen.PlayerScreenReporter;
 import org.darkoro.zerosmod.tpbank.gui.TpBankMenuClient;
 import org.darkoro.zerosmod.tpbank.network.TpBankAdminSnapshot;
 import org.darkoro.zerosmod.tpbank.network.TpBankSnapshot;
+import org.darkoro.zerosmod.vfx.client.VFXClientEngine;
+import org.darkoro.zerosmod.vfx.network.PacketVFX;
+import org.darkoro.zerosmod.vfx.network.PacketVFXSchematicSync;
+import org.darkoro.zerosmod.vfx.network.PacketVFXVirtualEntity;
 import org.darkoro.zerosmod.world.WorldProviderPhylactery;
 import org.darkoro.zerosmod.zsweapons.client.ClientWeaponHandler;
 
@@ -62,6 +68,10 @@ public class ClientProxy extends CommonProxy {
     MinecraftForge.EVENT_BUS.register(new BiomeFogHandler());
     MinecraftForge.EVENT_BUS.register(new DimensionVisibilityHandler());
     MinecraftForge.EVENT_BUS.register(ClientWeaponHandler.INSTANCE);
+    VFXClientEngine.init(event);
+    if (Loader.isModLoaded("jinryuujrmcore") && Loader.isModLoaded("jinryuudragonblockc")) {
+      DbcVfxClient.init();
+    }
   }
 
   @Override
@@ -75,6 +85,7 @@ public class ClientProxy extends CommonProxy {
       LanguageRegistry.instance().loadLocalization(String.format(defaultFile, lang), lang, false);
       ZeroSMod.LOGGER.info("Loaded language {}", lang);
     }
+    VFXClientEngine.postInit(event);
   }
 
   @Override public void receiveRaceStats(RaceStatResponse packet) {
@@ -87,6 +98,24 @@ public class ClientProxy extends CommonProxy {
 
   @Override public void receiveDBCAEditorSnapshot(DBCAEditorSnapshot packet, INetHandler connection) {
     DBCAEditorClient.INSTANCE.receive(packet, connection);
+  }
+
+  @Override public void handleVfxCommand(PacketVFX packet) {
+    VFXClientEngine.handleCommand(packet);
+  }
+
+  @Override public void handleVfxSchematicSync(PacketVFXSchematicSync packet) {
+    VFXClientEngine.handleSchematicSync(packet);
+  }
+
+  @Override public void handleVfxVirtualEntity(PacketVFXVirtualEntity packet) {
+    VFXClientEngine.handleVirtualEntity(packet);
+  }
+
+  @Override public void handleDbcVfxConfig(String json) {
+    if (Loader.isModLoaded("jinryuujrmcore") && Loader.isModLoaded("jinryuudragonblockc")) {
+      DbcVfxClient.receiveConfig(json);
+    }
   }
 
   @Override public void receiveTpBankAdminSnapshot(TpBankAdminSnapshot packet, INetHandler connection) {

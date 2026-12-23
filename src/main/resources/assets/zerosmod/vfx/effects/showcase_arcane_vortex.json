@@ -1,0 +1,60 @@
+{
+  "id": "showcase_arcane_vortex",
+  "duration": 140,
+  "components": [
+    {
+      "id": "orbit_trails",
+      "type": "emitter",
+      "capacity": 400,
+      "spawn": { "rate": { "keys": [[0, 40], [0.7, 80], [1, 0]] } },
+      "shape": { "type": "ring", "radius": 4.0, "axis": [0, 1, 0] },
+      "velocity": { "mode": "direction", "direction": [0, 1, 0], "spread": 25, "speed": [0.5, 1.5] },
+      "life": [1.8, 2.6],
+      "size": [0.12, 0.2],
+      "color": { "random": [[0.55, 0.3, 1.0], [0.2, 0.8, 1.0]] },
+      "intensity": 2.4,
+      "modules": [
+        { "type": "vortex", "axis": [0, 1, 0], "strength": 9, "pull": 3.5, "lift": 1.2 },
+        { "type": "turbulence", "strength": 1.0, "frequency": 0.5 },
+        { "type": "attract", "center": [0, 3, 0], "strength": 2.5, "killRadius": 0.35 },
+        { "type": "drag", "k": 0.6 }
+      ],
+      "render": { "mode": "trail", "trailLength": 14, "trailWidth": 1.2 },
+      "material": { "blend": "ADDITIVE", "glow": 1.8 }
+    },
+    {
+      "id": "core_stars",
+      "type": "emitter",
+      "capacity": 120,
+      "spawn": { "rate": 18 },
+      "shape": { "type": "sphere", "radius": 0.6, "offset": [0, 3, 0] },
+      "velocity": { "mode": "radial", "speed": [0.2, 0.6] },
+      "life": [0.6, 1.0],
+      "size": [0.6, 1.0],
+      "rotation": [0, 90],
+      "spin": [-120, 120],
+      "color": [0.8, 0.6, 1.0],
+      "intensity": 2.0,
+      "sizeOverLife": { "keys": [[0, 0.2], [0.2, 1], [1, 0]] },
+      "render": { "sprite": "star" },
+      "material": { "blend": "ADDITIVE", "glow": 2.2 }
+    },
+    {
+      "id": "ground_rings",
+      "type": "emitter",
+      "capacity": 20,
+      "spawn": { "bursts": [[0, 1], [20, 1], [40, 1], [60, 1], [80, 1], [100, 1]] },
+      "shape": "point",
+      "velocity": { "mode": "none" },
+      "offset": [0, 0.08, 0],
+      "life": 1.4,
+      "size": 9,
+      "color": [0.5, 0.35, 1.0],
+      "intensity": 1.5,
+      "sizeOverLife": { "keys": [[0, 0.1], [1, 1]], "easing": "OUT_QUAD" },
+      "alphaOverLife": { "keys": [[0, 1], [1, 0]] },
+      "render": { "mode": "horizontal", "sprite": "ring" },
+      "material": { "blend": "ADDITIVE", "glow": 1.0, "softFade": 0 }
+    }
+  ]
+}

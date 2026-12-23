@@ -1,0 +1,124 @@
+{
+  "id": "showcase_meteor_impact",
+  "duration": 60,
+  "components": [
+    {
+      "id": "flash",
+      "type": "emitter",
+      "capacity": 4,
+      "spawn": { "bursts": [[0, 1]] },
+      "velocity": { "mode": "none" },
+      "offset": [0, 0.6, 0],
+      "life": 0.35,
+      "size": 9,
+      "color": [1.0, 0.85, 0.6],
+      "intensity": 3.0,
+      "sizeOverLife": { "keys": [[0, 0.3], [1, 1.2]], "easing": "OUT_QUAD" },
+      "alphaOverLife": { "keys": [[0, 1], [1, 0]], "easing": "IN_QUAD" },
+      "render": { "sprite": "soft" },
+      "material": { "blend": "ADDITIVE", "glow": 2.5, "softFade": 1.0 }
+    },
+    {
+      "id": "shrapnel",
+      "type": "emitter",
+      "capacity": 300,
+      "spawn": { "bursts": [[0, 160]] },
+      "shape": { "type": "sphere", "radius": 0.4, "offset": [0, 0.4, 0], "angle": 70 },
+      "velocity": { "mode": "cone", "speed": [6, 16] },
+      "life": [0.6, 1.6],
+      "size": [0.05, 0.09],
+      "color": [1.0, 0.7, 0.3],
+      "intensity": 3.5,
+      "modules": [
+        { "type": "gravity", "g": 14 },
+        { "type": "drag", "k": 0.8 },
+        { "type": "collide_world", "bounce": 0.3 }
+      ],
+      "colorOverLife": { "gradient": [[0, 1.4, 1.2, 0.9], [1, 0.8, 0.2, 0.05]] },
+      "render": { "mode": "stretched", "stretch": 0.035 },
+      "material": { "blend": "ADDITIVE", "glow": 2.0 }
+    },
+    {
+      "id": "rocks",
+      "type": "emitter",
+      "capacity": 40,
+      "spawn": { "bursts": [[0, 26]] },
+      "shape": { "type": "disc", "radius": 1.0, "offset": [0, 0.5, 0], "angle": 55 },
+      "velocity": { "mode": "cone", "speed": [4, 9] },
+      "life": [2.5, 3.5],
+      "size": [0.25, 0.5],
+      "spin": [-360, 360],
+      "color": [0.42, 0.38, 0.35],
+      "modules": [
+        { "type": "gravity", "g": 18 },
+        { "type": "collide_world", "bounce": 0.25, "friction": 0.5 }
+      ],
+      "alphaOverLife": { "keys": [[0, 1], [0.85, 1], [1, 0]] },
+      "render": { "mode": "mesh", "mesh": "LOW_POLY_ROCK", "lit": true },
+      "events": [
+        {
+          "on": "collision", "count": 2, "maxPerParticle": 1,
+          "emitter": {
+            "capacity": 120,
+            "shape": "point",
+            "velocity": { "mode": "radial", "speed": [0.3, 0.8] },
+            "life": [1.2, 2.0], "size": [0.5, 0.8], "rotation": [0, 360],
+            "color": [0.45, 0.42, 0.38],
+            "modules": [ { "type": "buoyancy", "lift": 0.4 }, { "type": "drag", "k": 1.5 } ],
+            "sizeOverLife": { "keys": [[0, 0.5], [1, 1.8]] },
+            "alphaOverLife": { "keys": [[0, 0], [0.1, 0.5], [1, 0]] },
+            "render": { "sprite": "smoke", "lit": true },
+            "material": { "blend": "NORMAL", "softFade": 0.6 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dust",
+      "type": "emitter",
+      "capacity": 150,
+      "spawn": { "bursts": [[1, 70]] },
+      "shape": { "type": "ring", "radius": 1.2, "offset": [0, 0.3, 0] },
+      "velocity": { "mode": "radial", "speed": [3, 7] },
+      "life": [2.0, 3.2],
+      "size": [1.2, 2.0],
+      "rotation": [0, 360],
+      "spin": [-20, 20],
+      "color": [0.5, 0.46, 0.4],
+      "modules": [
+        { "type": "drag", "k": 1.8 },
+        { "type": "buoyancy", "lift": 0.6 },
+        { "type": "turbulence", "strength": 0.6, "frequency": 0.3 }
+      ],
+      "sizeOverLife": { "keys": [[0, 0.5], [1, 2.2]], "easing": "OUT_QUAD" },
+      "alphaOverLife": { "keys": [[0, 0], [0.08, 0.7], [1, 0]] },
+      "render": { "sprite": "smoke", "lit": true },
+      "material": { "blend": "NORMAL", "softFade": 1.0 }
+    },
+    {
+      "id": "shock_bubble",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "endTick": 14,
+      "scale": { "start": 0.5, "end": 14.0, "easing": "OUT_EXPO" },
+      "alpha": { "start": 1.0, "end": 0.0, "easing": "IN_QUAD" },
+      "material": { "distortion": 0.035 }
+    },
+    {
+      "id": "shock_ring",
+      "type": "emitter",
+      "capacity": 2,
+      "spawn": { "bursts": [[0, 1]] },
+      "velocity": { "mode": "none" },
+      "offset": [0, 0.1, 0],
+      "life": 0.7,
+      "size": 22,
+      "color": [1.0, 0.75, 0.45],
+      "intensity": 2.0,
+      "sizeOverLife": { "keys": [[0, 0.05], [1, 1]], "easing": "OUT_EXPO" },
+      "alphaOverLife": { "keys": [[0, 1], [1, 0]] },
+      "render": { "mode": "horizontal", "sprite": "ring" },
+      "material": { "blend": "ADDITIVE", "glow": 1.5, "softFade": 0 }
+    }
+  ]
+}

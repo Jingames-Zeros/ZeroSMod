@@ -31,6 +31,9 @@ import org.darkoro.zerosmod.scripted.ZeroSAPI;
 import org.darkoro.zerosmod.tpbank.TpBank;
 import org.darkoro.zerosmod.tpbank.TpBankAdminServer;
 import org.darkoro.zerosmod.tpbank.TpBankStats;
+import org.darkoro.zerosmod.vfx.VFXEngine;
+import org.darkoro.zerosmod.vfx.client.vfx.VFXDiagnostics;
+import org.darkoro.zerosmod.vfx.command.VFXCommand;
 import org.darkoro.zerosmod.zsweapons.ZSWeaponUtils;
 import org.darkoro.zerosmod.zsweapons.network.packets.ReloadToClientPacket;
 import org.darkoro.zerosmod.zsweapons.network.packets.WeaponTypesToClientPacket;
@@ -65,7 +68,7 @@ public class CommandZSMod extends CommandBase {
 
   @Override
   public String getCommandUsage(ICommandSender sender) {
-    return "/zsmod [help|reload|racestats|saiyanmerge]";
+    return "/zsmod [help|reload|racestats|saiyanmerge|tpbank]";
   }
 
   @Override
@@ -297,9 +300,34 @@ public class CommandZSMod extends CommandBase {
       ZeroSMod.network.sendToAll(weaponTypesPacket);
       ZeroSMod.network.sendToAll(new ReloadToClientPacket());
 
+      VFXDiagnostics.clear();
+      int effects = VFXEngine.reload();
+      org.darkoro.zerosmod.dbcvfx.DbcVfxServer.reload();
+
       int players = MinecraftServer.getServer().getConfigurationManager().playerEntityList.size();
       sender.addChatMessage(new ChatComponentText(
           PREFIX + EnumChatFormatting.GRAY + "ZeroSMod configs reloaded and synced to " + players + " player(s)."));
+      int vfxIssues = VFXDiagnostics.getIssues().size();
+      sender.addChatMessage(new ChatComponentText(PREFIX + EnumChatFormatting.GRAY + "Loaded " + effects + " VFX effects"
+          + (vfxIssues > 0 ? EnumChatFormatting.YELLOW + " with " + vfxIssues + " problem(s), see the server log." : ".")));
+    }
+  }
+
+  /** Kept for a future update: not registered in the constructor, so {@code /zsmod vfx} does not exist yet. */
+  private class VfxSubCommand extends ZSSubCommand {
+
+    private VfxSubCommand() {
+      super("vfx", VFXCommand.USAGE, "Spawns, edits and reloads visual effects.", 2);
+    }
+
+    @Override
+    protected List<String> addTabCompletionOptions(ICommandSender sender, String[] args) {
+      return VFXCommand.tabComplete(args);
+    }
+
+    @Override
+    protected void process(ICommandSender sender, String[] args) {
+      VFXCommand.process(sender, args);
     }
   }
 

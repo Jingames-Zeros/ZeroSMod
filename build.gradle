@@ -54,6 +54,14 @@ tasks.register('testRaceStatConfig', JavaExec) {
     mainClass = 'org.darkoro.zerosmod.config.RaceStatConfigTest'
 }
 
+// VFX engine checks (VFXSchematicTest runs EngineEvolutionTest and VFXIntegrationTest too); no OpenGL needed
+tasks.register('testVfx', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.darkoro.zerosmod.vfx.test.VFXSchematicTest'
+}
+
 tasks.named('check') {
     dependsOn tasks.named('testRaceStatConfig')
+    dependsOn tasks.named('testVfx')
 }

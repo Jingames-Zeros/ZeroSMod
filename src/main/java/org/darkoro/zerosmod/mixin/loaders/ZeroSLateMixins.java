@@ -44,6 +44,16 @@ public final class ZeroSLateMixins implements ILateMixinLoader {
         mixins.add("dbc.client.MixinRenderEnergyAttackKi");
         mixins.add("dbc.client.DBCClientTickHandlerMixins");
         mixins.add("dbc.JRMCoreHCMixins");
+        // DBC attacks on the VFX engine: visuals only, head/return injections only
+        mixins.add("dbc.client.vfx.MixinRenderKiVfx");
+        mixins.add("dbc.client.vfx.MixinRenderKiChargeVfx");
+        mixins.add("dbc.client.vfx.MixinRenderExplVfx");
+        mixins.add("dbc.client.vfx.MixinEntityJRMCexplVfx");
+        mixins.add("dbc.client.vfx.MixinEntityEnergyAttVfx");
+        mixins.add("dbc.client.vfx.MixinRenderPlayerJBRAVfx");
+        if (loadedMods.contains("jinryuunarutoc")) {
+          mixins.add("dbc.client.vfx.MixinRenderJutsuVfx");
+        }
       }
       if (loadedMods.contains("customnpcs")) {
         mixins.add("dbc.MixinEntityInstantTransmission");

@@ -1,0 +1,95 @@
+{
+  "id": "zs_dbc:charge",
+  "description": "Replacement ki charge ball (anchor owner); sizes are relative to the ball DBC draws this frame.",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "orb",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.5",
+      "towardCamera": 0.0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis",
+      "shader": "ki_orb",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.6
+      }
+    },
+    {
+      "id": "inflow",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 40,
+      "spawn": {
+        "rate": "6 + 24 * charge"
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 1.2,
+        "shell": true
+      },
+      "velocity": {
+        "mode": "none"
+      },
+      "life": [
+        0.4,
+        0.6
+      ],
+      "size": [
+        0.03,
+        0.06
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.7,
+      "intensity": 2.5,
+      "modules": [
+        {
+          "type": "attract",
+          "strength": 6,
+          "killRadius": 0.05
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            1,
+            0.6
+          ]
+        ]
+      },
+      "render": {
+        "mode": "stretched",
+        "stretch": 0.04,
+        "sprite": "spark"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.6
+      },
+      "maxDistance": 32
+    }
+  ]
+}

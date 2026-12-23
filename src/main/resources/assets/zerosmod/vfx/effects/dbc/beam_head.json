@@ -1,0 +1,114 @@
+{
+  "id": "zs_dbc:beam_head",
+  "description": "Replacement beam head (anchor head).",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "orb",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.55 * (1 - 0.7 * shrink)",
+      "towardCamera": 0.0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis",
+      "shader": "anime_energy_orb",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.6
+      }
+    },
+    {
+      "id": "core",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.3 * (1 - 0.7 * shrink)",
+      "towardCamera": "0.12 + 0.28 * solid",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.2,
+      "alpha": "vis * (1 - shrink)",
+      "shader": "energy_core",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 2.2
+      }
+    },
+    {
+      "id": "sparks",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 40,
+      "spawn": {
+        "rate": "18 * (1 - shrink)"
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 0.5,
+        "shell": true
+      },
+      "velocity": {
+        "mode": "radial",
+        "speed": [
+          2,
+          5
+        ]
+      },
+      "life": [
+        0.12,
+        0.3
+      ],
+      "size": [
+        0.03,
+        0.07
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.6,
+      "intensity": 3.0,
+      "modules": [
+        {
+          "type": "drag",
+          "k": 2.0
+        }
+      ],
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "render": {
+        "mode": "stretched",
+        "stretch": 0.03,
+        "sprite": "spark"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 2.0
+      },
+      "maxDistance": 48
+    }
+  ]
+}

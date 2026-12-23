@@ -1,0 +1,298 @@
+{
+  "id": "zs_dbc:explosion",
+  "description": "Replacement ki explosion: the KiGlow flash, rings and air shock plus a fireball, sparks and smoke instead of DBC's dome. No camera shake.",
+  "duration": 30,
+  "loop": false,
+  "components": [
+    {
+      "id": "flash",
+      "type": "mesh",
+      "meshType": "BILLBOARD_QUAD",
+      "endTick": 7,
+      "scale": "1 + 1.5 * p",
+      "alpha": "1.2 * (1 - p) * (1 - p)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_flash",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.25,
+        "cull": false
+      }
+    },
+    {
+      "id": "ring",
+      "type": "mesh",
+      "meshType": "PLANE",
+      "endTick": 18,
+      "minQuality": "MEDIUM",
+      "offset": [
+        0,
+        0.05,
+        0
+      ],
+      "scale": "2 * (0.5 + 3.5 * (1 - pow(1 - p, 3)))",
+      "alpha": "0.55 * pow(1 - p, 1.5)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.0,
+        "cull": false
+      }
+    },
+    {
+      "id": "air_ring",
+      "type": "mesh",
+      "meshType": "BILLBOARD_QUAD",
+      "endTick": 18,
+      "minQuality": "MEDIUM",
+      "scale": "0.75 * (0.5 + 3.5 * (1 - pow(1 - p, 3)))",
+      "alpha": "0.2 * pow(1 - p, 1.5)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 0.6,
+        "cull": false
+      }
+    },
+    {
+      "id": "air_shock",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "endTick": 18,
+      "minQuality": "MEDIUM",
+      "scale": "0.75 * (0.5 + 3.5 * (1 - pow(1 - p, 3)))",
+      "alpha": "pow(1 - p, 1.5)",
+      "material": {
+        "distortion": 0.03
+      },
+      "maxDistance": 64
+    },
+    {
+      "id": "fireball",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "endTick": 8,
+      "scale": {
+        "start": 0.2,
+        "end": 0.9,
+        "easing": "OUT_EXPO"
+      },
+      "alpha": {
+        "start": 1.0,
+        "end": 0.0,
+        "easing": "IN_QUAD"
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shader": "energy_core",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 2.0
+      },
+      "tint": "primary",
+      "tintMix": 0.95
+    },
+    {
+      "id": "sparks",
+      "type": "emitter",
+      "capacity": 80,
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "spawn": {
+        "bursts": [
+          [
+            0,
+            40
+          ]
+        ]
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 0.2
+      },
+      "velocity": {
+        "mode": "radial",
+        "speed": [
+          4,
+          11
+        ]
+      },
+      "life": [
+        0.3,
+        0.8
+      ],
+      "size": [
+        0.04,
+        0.08
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 0.5,
+      "intensity": 3.0,
+      "modules": [
+        {
+          "type": "gravity",
+          "g": 9.8
+        },
+        {
+          "type": "drag",
+          "k": 1.2
+        }
+      ],
+      "colorOverLife": {
+        "gradient": [
+          [
+            0,
+            1.3,
+            1.3,
+            1.3
+          ],
+          [
+            1,
+            0.6,
+            0.6,
+            0.6
+          ]
+        ]
+      },
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "render": {
+        "mode": "stretched",
+        "stretch": 0.035,
+        "sprite": "spark"
+      },
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 2.0
+      },
+      "maxDistance": 64
+    },
+    {
+      "id": "smoke",
+      "type": "emitter",
+      "capacity": 16,
+      "minQuality": "ULTRA",
+      "optional": true,
+      "spawn": {
+        "bursts": [
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "shape": {
+        "type": "sphere",
+        "radius": 0.5
+      },
+      "velocity": {
+        "mode": "radial",
+        "speed": [
+          0.5,
+          1.5
+        ]
+      },
+      "life": [
+        1.2,
+        2.0
+      ],
+      "size": [
+        0.6,
+        1.0
+      ],
+      "rotation": [
+        0,
+        360
+      ],
+      "color": [
+        0.45,
+        0.43,
+        0.42
+      ],
+      "modules": [
+        {
+          "type": "buoyancy",
+          "lift": 0.5
+        },
+        {
+          "type": "drag",
+          "k": 1.5
+        }
+      ],
+      "sizeOverLife": {
+        "keys": [
+          [
+            0,
+            0.5
+          ],
+          [
+            1,
+            1.8
+          ]
+        ]
+      },
+      "alphaOverLife": {
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0.5
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "render": {
+        "sprite": "smoke",
+        "lit": true
+      },
+      "material": {
+        "blend": "NORMAL",
+        "softFade": 1.0
+      }
+    }
+  ]
+}

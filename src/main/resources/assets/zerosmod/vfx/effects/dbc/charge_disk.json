@@ -1,0 +1,64 @@
+{
+  "id": "zs_dbc:charge_disk",
+  "description": "Replacement Kienzan charge (anchor owner at DBC's point over the raised hand, orient none): the disk itself, flat and spinning, growing with the charge, with sparks drawn into its edge.",
+  "duration": 400,
+  "fadeOutTicks": 4,
+  "loop": true,
+  "components": [
+    {
+      "id": "edge",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": [0.53, 0.03, 0.53],
+      "shader": "ki_disk",
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * min(1, 0.3 + age / 4)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.2,
+        "cull": false,
+        "params": { "part": 1, "spin": "1.2 + 1.4 * charge", "teeth": 22, "inner": 0.78, "heat": 0, "seed": "seed" }
+      }
+    },
+    {
+      "id": "body",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": [0.42, 0.045, 0.42],
+      "shader": "ki_disk",
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * min(1, 0.3 + age / 4)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 1.4,
+        "cull": false,
+        "params": { "part": 0, "spin": "1.2 + 1.4 * charge", "teeth": 22, "inner": 0.78, "heat": "0.25 + 0.35 * charge", "seed": "seed" }
+      }
+    },
+    {
+      "id": "inflow",
+      "type": "emitter",
+      "minQuality": "MEDIUM",
+      "optional": true,
+      "capacity": 40,
+      "spawn": { "rate": "6 + 24 * charge" },
+      "shape": { "type": "ring", "radius": 0.8 },
+      "velocity": { "mode": "none" },
+      "life": [0.35, 0.55],
+      "size": [0.025, 0.05],
+      "color": [1.0, 1.0, 1.0],
+      "tint": "primary",
+      "tintMix": 0.6,
+      "intensity": 2.5,
+      "modules": [ { "type": "attract", "strength": 3, "killRadius": 0.5 } ],
+      "alphaOverLife": { "keys": [[0, 0], [0.2, 1], [1, 0.6]] },
+      "render": { "mode": "stretched", "stretch": 0.04, "sprite": "spark" },
+      "material": { "blend": "ADDITIVE", "glow": 1.6 },
+      "maxDistance": 32
+    }
+  ]
+}

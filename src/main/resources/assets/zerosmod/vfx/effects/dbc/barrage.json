@@ -1,0 +1,75 @@
+{
+  "id": "zs_dbc:barrage",
+  "description": "Replacement barrage projectile.",
+  "duration": 400,
+  "loop": true,
+  "components": [
+    {
+      "id": "trail",
+      "type": "trail",
+      "length": 6,
+      "width": 1.0,
+      "minDistance": 0.05,
+      "resetDistance": 6,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "intensity": 2.0,
+      "widthOverLength": {
+        "keys": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "alphaOverLength": {
+        "keys": [
+          [
+            0,
+            0.8
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "sprite": "soft",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.4
+      },
+      "minQuality": "MEDIUM",
+      "maxDistance": 48
+    },
+    {
+      "id": "orb",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "(0.7 + 0.3 * max(solid, smoothstep(0, 6, age))) * 0.6",
+      "towardCamera": 0.0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis",
+      "shader": "ki_orb",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 1.6
+      }
+    }
+  ]
+}

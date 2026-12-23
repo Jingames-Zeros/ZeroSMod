@@ -1,0 +1,111 @@
+{
+  "id": "zs_dbc:explosion_hakai",
+  "description": "Destroyer explosion with the KiGlow look in the destroyer purple, over a dark core. No camera shake.",
+  "duration": 30,
+  "loop": false,
+  "components": [
+    {
+      "id": "flash",
+      "type": "mesh",
+      "meshType": "BILLBOARD_QUAD",
+      "endTick": 7,
+      "scale": "1 + 1.5 * p",
+      "alpha": "1.2 * (1 - p) * (1 - p)",
+      "color": [
+        0.96,
+        0.38,
+        0.98
+      ],
+      "shader": "kiglow_flash",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.25,
+        "cull": false
+      }
+    },
+    {
+      "id": "ring",
+      "type": "mesh",
+      "meshType": "PLANE",
+      "endTick": 18,
+      "minQuality": "MEDIUM",
+      "offset": [
+        0,
+        0.05,
+        0
+      ],
+      "scale": "2 * (0.5 + 3.5 * (1 - pow(1 - p, 3)))",
+      "alpha": "0.55 * pow(1 - p, 1.5)",
+      "color": [
+        0.96,
+        0.38,
+        0.98
+      ],
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.0,
+        "cull": false
+      }
+    },
+    {
+      "id": "air_ring",
+      "type": "mesh",
+      "meshType": "BILLBOARD_QUAD",
+      "endTick": 18,
+      "minQuality": "MEDIUM",
+      "scale": "0.75 * (0.5 + 3.5 * (1 - pow(1 - p, 3)))",
+      "alpha": "0.2 * pow(1 - p, 1.5)",
+      "color": [
+        0.96,
+        0.38,
+        0.98
+      ],
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 0.6,
+        "cull": false
+      }
+    },
+    {
+      "id": "air_shock",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "endTick": 18,
+      "minQuality": "MEDIUM",
+      "scale": "0.75 * (0.5 + 3.5 * (1 - pow(1 - p, 3)))",
+      "alpha": "pow(1 - p, 1.5)",
+      "material": {
+        "distortion": 0.03
+      },
+      "maxDistance": 64
+    },
+    {
+      "id": "fireball",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "endTick": 8,
+      "scale": {
+        "start": 0.2,
+        "end": 0.9,
+        "easing": "OUT_EXPO"
+      },
+      "alpha": {
+        "start": 0.8,
+        "end": 0.0,
+        "easing": "IN_QUAD"
+      },
+      "color": [
+        0.04,
+        0.0,
+        0.06
+      ],
+      "shader": "energy_core",
+      "material": {
+        "blend": "NORMAL",
+        "glow": 0.0
+      }
+    }
+  ]
+}

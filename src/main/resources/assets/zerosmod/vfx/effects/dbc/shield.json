@@ -1,0 +1,107 @@
+{
+  "id": "zs_dbc:shield",
+  "description": "Replacement ki shield: expands crisply outward on launch into a solid, curved 3D energy barrier with directional spherical lighting, specular sheen, rippling energy filaments and a glowing ground seam; smoothly fades out via fadeOutTicks. Seen from inside only a light clear far side is drawn so the caster keeps full visibility.",
+  "duration": 400,
+  "fadeOutTicks": 10,
+  "loop": true,
+  "components": [
+    {
+      "id": "far_side",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.18 + 0.82 * (1 - pow(1 - min(1, age / 5), 3))",
+      "shader": "ki_shield",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * min(1, 0.35 + age / 2)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.54,
+        "softFade": 0.7,
+        "cull": false,
+        "params": {
+          "side": 0,
+          "rim": 1.45,
+          "body": 0.22,
+          "flow": 0.92,
+          "flowSpeed": 1.15,
+          "contact": 0.98,
+          "matchDisc": 0
+        }
+      }
+    },
+    {
+      "id": "near_side",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.18 + 0.82 * (1 - pow(1 - min(1, age / 5), 3))",
+      "shader": "ki_shield",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "alpha": "vis * fade * min(1, 0.35 + age / 2)",
+      "material": {
+        "blend": "PREMULTIPLIED",
+        "glow": 0.62,
+        "softFade": 0.7,
+        "cull": false,
+        "params": {
+          "side": 1,
+          "rim": 1.58,
+          "body": 0.26,
+          "flow": 1.0,
+          "flowSpeed": 1.15,
+          "contact": 1.1,
+          "matchDisc": 0
+        }
+      }
+    },
+    {
+      "id": "deploy_ring",
+      "type": "mesh",
+      "meshType": "PLANE",
+      "endTick": 9,
+      "offset": [
+        0,
+        -0.35,
+        0
+      ],
+      "scale": "2.4 * (0.20 + 0.85 * (1 - pow(1 - p, 3)))",
+      "alpha": "vis * fade * 0.80 * pow(1 - p, 1.4)",
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tint": "primary",
+      "tintMix": 1.0,
+      "shader": "kiglow_ring",
+      "material": {
+        "blend": "ADDITIVE",
+        "glow": 1.2,
+        "cull": false
+      }
+    },
+    {
+      "id": "haze",
+      "type": "mesh",
+      "meshType": "SPHERE",
+      "scale": "0.18 + 0.82 * (1 - pow(1 - min(1, age / 5), 3))",
+      "alpha": "vis * fade",
+      "material": {
+        "distortion": 0.008
+      },
+      "minQuality": "HIGH",
+      "maxDistance": 48
+    }
+  ]
+}
